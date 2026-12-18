@@ -1,0 +1,1 @@
+Exact middle/top arithmetic checked on 699,008 finite parameter cases; one-vertex boundary checked for k=2..20.
