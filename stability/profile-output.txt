@@ -1,0 +1,1 @@
+Verified endpoint and slack inequalities for 10,164 finite cases, containing 563,170 high-band positions.

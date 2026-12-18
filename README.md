@@ -1,4 +1,14 @@
-# A quarter-omission bound for the Erdős 361 half cutoff
+# Erdős #361: the even half-cutoff question
+
+## Update: exact checks through 218 and a 9/26 omission bound
+
+Verified all 94 even targets from 32 through 218. Separately, we prove that any sequence of counterexamples with targets growing without bound would have to omit at least a 9/26 fraction (about 34.6%) of the standard interval in the limit. This does not settle the conjecture.
+
+- [Read the 9/26 proof](stability/STABILITY.md)
+- [See all 94 results](stability/exact-32-through-218.csv)
+- [Reproduce the results](stability/README.md)
+
+## Earlier result: the finite quarter bound
 
 **Any counterexample in the even half-cutoff problem must omit at least a quarter of the standard interval.**
 

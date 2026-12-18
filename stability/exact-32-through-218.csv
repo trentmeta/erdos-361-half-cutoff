@@ -1,0 +1,95 @@
+even_target,exact_maximum,supporting_run,recursive_calls
+32,7,earlier gap search,997
+34,7,earlier gap search,1567
+36,7,earlier gap search,2435
+38,8,earlier gap search,2589
+40,8,earlier gap search,3897
+42,8,earlier gap search,5821
+44,9,earlier gap search,6164
+46,9,earlier gap search,8994
+48,9,earlier gap search,12957
+50,10,earlier gap search,13800
+52,10,earlier gap search,19493
+54,10,earlier gap search,27429
+56,11,earlier gap search,29182
+58,11,earlier gap search,40370
+60,11,earlier gap search,55269
+62,12,earlier gap search,59059
+64,12,earlier gap search,79862
+66,12,earlier gap search,107490
+68,13,earlier gap search,114534
+70,13,earlier gap search,152509
+72,13,earlier gap search,201541
+74,14,earlier gap search,215284
+76,14,earlier gap search,281755
+78,14,earlier gap search,367630
+80,15,earlier gap search,391998
+82,15,earlier gap search,507047
+84,15,earlier gap search,651783
+86,16,earlier gap search,696305
+88,16,earlier gap search,888596
+90,16,earlier gap search,1130847
+92,17,earlier gap search,1206285
+94,17,earlier gap search,1525288
+96,17,earlier gap search,1918412
+98,18,earlier gap search,2049033
+100,18,earlier gap search,2562028
+102,18,earlier gap search,3197999
+104,19,earlier gap search,3410125
+106,19,earlier gap search,4233339
+108,19,earlier gap search,5230179
+110,20,earlier gap search,5584984
+112,20,earlier gap search,6868957
+114,20,earlier gap search,8434983
+116,21,earlier gap search,8991063
+118,21,earlier gap search,10994650
+120,21,earlier gap search,13386075
+122,22,earlier gap search,14286448
+124,22,earlier gap search,17330014
+126,22,earlier gap search,20996860
+128,23,earlier gap search,22370604
+130,23,earlier gap search,27009588
+132,23,earlier gap search,32484068
+134,24,earlier gap search,34647399
+136,24,earlier gap search,41547199
+138,24,earlier gap search,49763486
+140,25,earlier gap search,52989013
+142,25,earlier gap search,63298146
+144,25,earlier gap search,75334792
+146,26,earlier gap search,80294543
+148,26,earlier gap search,95342341
+150,26,interval search plus quarter gate,32596421
+152,27,interval search plus quarter gate,30145603
+154,27,interval search plus quarter gate,37966971
+156,27,interval search plus quarter gate,47405851
+158,28,interval search plus quarter gate,44097689
+160,28,interval search plus quarter gate,55087064
+162,28,interval search plus quarter gate,68574877
+164,29,interval search plus quarter gate,63799388
+166,29,interval search plus quarter gate,79432797
+168,29,interval search plus quarter gate,98148924
+170,30,interval search plus quarter gate,91756785
+172,30,interval search plus quarter gate,113394352
+174,30,interval search plus quarter gate,139708758
+176,31,interval search plus quarter gate,130669673
+178,31,interval search plus quarter gate,161001450
+180,31,no-quarter interval search,197533807
+182,32,no-quarter interval search,185392105
+184,32,no-quarter interval search,226986199
+186,32,no-quarter interval search,277157125
+188,33,no-quarter interval search,260178800
+190,33,no-quarter interval search,317727151
+192,33,no-quarter interval search,385554958
+194,34,no-quarter interval search,363419751
+196,34,no-quarter interval search,441050194
+198,34,no-quarter interval search,533991698
+200,35,no-quarter interval search,503441293
+202,35,no-quarter interval search,609627599
+204,35,no-quarter interval search,733832017
+206,36,no-quarter interval search,694518623
+208,36,no-quarter interval search,836183806
+210,36,no-quarter interval search,1004591545
+212,37,no-quarter interval search,950907621
+214,37,no-quarter interval search,1142593771
+216,37,no-quarter interval search,1365377036
+218,38,no-quarter interval search,1297160127
