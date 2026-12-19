@@ -1,7 +1,11 @@
 # A 2/5–5/12 dichotomy for the half-cutoff omission bound
 
-Status: **PROVEN** for `q ≥ 23` modulo the cited classical theorems of
-Lev and Freiman–Low–Pitman (§5). Not peer-reviewed. No novelty, priority,
+Status: summary. The proof is
+[`claim-b-supplement.md`](claim-b-supplement.md), which is
+self-contained; this file alone is a compressed sketch and does not
+by itself justify the label. Together: **PROVEN** for `q ≥ 23`
+modulo the cited classical theorems of Lev and Freiman–Low–Pitman
+(§5; supplement §8). Not peer-reviewed. No novelty, priority,
 first, or strongest-known claim is made; originality is **UNRESOLVED**
 (see `../prior-art.md`). AI systems assisted with proof search, auditing,
 and drafting.
@@ -13,7 +17,9 @@ restricted-sum work are credited prominently; Zhuang–Li–Cai–Yang §15
 Question 3 p. 56, Alon (1987), and Matijasevick are credited for the
 asymptotic/exact-formula context. The restricted-sumset theorems in §5
 are Lev / Freiman–Low–Pitman, not Davis §4 (different statement; see
-verification index). No collaboration or endorsement is implied.
+[`../verification/README.md`](../verification/README.md) and
+[`../ACKNOWLEDGMENTS.md`](../ACKNOWLEDGMENTS.md)). No collaboration
+or endorsement is implied.
 
 ## Theorem (dichotomy)
 
@@ -26,10 +32,18 @@ Let `A ⊆ {1,…,m}` have no subset summing to `2m`, `|A| ≥ q+2`, and
 - `12h ≥ 5q − 27`.
 
 In particular no `h` lies strictly between the `2/5` boundary regime
-and `5q/12 − 27/12` for large `q`. This does **not** prove an
-unconditional constant above `2/5`: boundary cases `e ∈ {−2,−1,0}`
-are not excluded here (**UNRESOLVED**), and the full all-even
-conjecture remains **UNRESOLVED**.
+and `5q/12 − 27/12` for large `q`. This file alone does not prove an
+unconditional constant above `2/5`: the boundary cases
+`e ∈ {−2,−1,0}` are handled in
+[`claim-c-direct.md`](claim-c-direct.md), which shows analytically
+that no boundary parameters violate `12h ≥ 5q−27` (finite boundary
+checks are unnecessary for that conclusion), giving unconditional
+`12h ≥ 5q−27` **PROVEN** modulo Lev/FLP (via Claim B) and Claim A.
+The strictly stronger full exclusion of `e ∈ {−2,−1,0}` is
+**COMPUTATIONALLY VERIFIED** in
+[`boundary-exclusion.md`](boundary-exclusion.md) and is not needed
+for the unconditional bound. The full all-even conjecture remains
+**UNRESOLVED**.
 
 Refinements proved below: `w ≥ 2, e > 0 ⇒ 12h ≥ 5q−9`;
 `w ≤ 1, e > 0 ⇒ 12h ≥ 5q−27`, where `w` is the number of entries of
@@ -43,7 +57,8 @@ Write `m = 3q−r`, `r ∈ {0,1,2}`, `H = [2q−r, m]`, `D = 5q−12h`
 `p` small entries (`≤ h`) and `w` large entries `l_1 < … < l_w` in
 `(h, q]`; every large entry is `≤ 2h` by (1) below.
 
-Inputs from `corrected-proof.md` (same notation): equation (1) —
+Inputs from [`corrected-proof.md`](corrected-proof.md) (same
+notation; full derivations in the supplement): equation (1) —
 every subset sum `z ∈ [0,2q]` of `E = A ∩ [1,2q−r−1]` satisfies
 `z ≤ 2h` or `z ≥ 2q−2h`; equation (2) lower bound
 `|Y(z)| ≥ ceil(z/2)+1−a` for `Y(z) = A ∩ [q+1, q−r+z+1]`,
@@ -87,10 +102,20 @@ Proof: prefix sums of `G` increase by `≤ β < h−e` (if `j=0`,
 The rest is counting as displayed, with equation (2) at `s`. ∎
 
 If `j=0`, `ν ≥ 0` immediately. If `j>0`, then `l_2 ≥ 2q−3h`, so
-`γ− ≥ (h−e)/2−1 ≥ 2e`; jump entries lie in `[h−e+1, h]`, and any
-three sum to `≥ 3h−e` by (1), forcing `3j−6 ≤ e` when `j≥3`.
-Hence `ν ≥ 2e − 2(e+6)/3 ≥ 0` for `e≥3`, and `ν≥0` directly for
-`e∈{1,2}`. So **`ν ≥ 0` in all `w≥2` cases**. (The excess-inequality
+`γ− ≥ (h−e)/2−1 ≥ 2e`. Jump entries are distinct in `[h−e, h]`
+(not `[h−e+1,h]`: `l_2=2h`, `x=h−e` gives `l_2+x=3h−e`, allowed
+by (1)), so `j≤e+1`. If `j≥3`, the three smallest jump entries
+sum to `≥3h−e` by (1); their deficits `h−x` are distinct
+nonnegative integers summing to `≤e`, while the three largest
+deficits among `j` distinct nonnegative integers sum to at least
+`3j−6`, forcing `3j−6 ≤ e`. Hence for `e≥3`,
+`ν ≥ γ−+g(g−1)−2j ≥ 2e−2j ≥ 0` if `j≤2`, and
+`ν ≥ 2e − 2(e+6)/3 = (4e−12)/3 ≥ 0` if `j≥3`. For `e=1`:
+`h≥11`, so `γ−≥(h−1)/2−1≥4` and `j≤2`, giving `ν≥4−4=0`.
+For `e=2`: `h≥12` (even, and `h>5e`), so `γ−≥(h−2)/2−1≥4`
+and `j≤2` (`j≥3` would force `3=3j−6≤e=2`), giving `ν≥0`.
+So **`ν ≥ 0` in all `w≥2` cases** (full detail:
+supplement §6). (The excess-inequality
 route to this input is **REFUTED** abstractly and not used; see
 verification index.)
 
@@ -115,26 +140,33 @@ Now `B ⊆ [q−h+1, 2h]` nonempty, `Y ⊆ E`, `Y ⊆ [2q−2h, 4h+2]`,
 `extra ≥ |2∧Y|−(2k−3)`. Normalize `Y' = Y−y_1`, diameter `ℓ`,
 `gcd(Y')=1`, `k≥3`. Classical theorems (Lev, *Restricted set
 addition in groups, I*, J. London Math. Soc. 62 (2000), 27–40,
-Theorem 1 and Theorem A quoting Freiman–Low–Pitman):
+Theorem 1 and Theorem A quoting Freiman–Low–Pitman, Astérisque
+258 (1999), 163–172; supplement §8 gives the exact `n` ranges):
 
 - `ℓ ≥ 2k−2 ⇒ |2∧Y| ≥ 5k/2−5`;
 - `ℓ ≤ 2k−5 ⇒ |2∧Y| ≥ ℓ+k−2`;
 - `ℓ ≥ 2k−4 ⇒ |2∧Y| ≥ (θ+1)k−6`, `θ=(1+√5)/2`.
 
-(The Freiman–Lev conjecture `|2∧Y| ≥ 3k−7` is open in general and
-not used.) With `k ≥ q−2h`, `ν ≥ 0`, pair diameter
+(The Freiman–Lev bound `|2∧Y| ≥ 3k−7` (conjectured for `k>7`)
+is not used; a claimed
+proof of it is neither used nor audited here — see supplement §8.) With `k ≥ q−2h`, `ν ≥ 0`, pair diameter
 `P = (y_k+y_{k−1})−(y_1+y_2) ≥ 2h+e+5+γ−+γ+` in the small-slack
 regime, each branch yields `ν+extra ≥ e−3+r−slack` with margin
-(golden branch worst margin `0.0902` at `q=29,h=12`; low branch
-margin `≥ e/4+55/4−r+slack`). ∎
+(golden branch margin proved in supplement §8 is
+`≥(52θ−84)/12>0` by the analytic bound there; low branch margin
+`≥ e/4+55/4−r+slack`). ∎
 
 ## 6. Assembly and labels
 
 `e>0` gives `12h ≥ 5q−9` (`w≥2`) or `12h ≥ 5q−27` (`w≤1`);
 `e≤0` is the boundary alternative. Dichotomy: **PROVEN** modulo
-§5 citations. Unconditional constant `>2/5`, boundary exclusion,
-`4/9`, Lean formalization of this dichotomy, originality, and the
-full conjecture: **UNRESOLVED**. Finite filter evidence
-(`m=109`: `h≥16` or no example; `m=90`: `h≥15` or none) is
-**COMPUTATIONALLY VERIFIED** in finite scope only and proves no
-general statement.
+§5 citations, by the supplement. Unconditional `12h≥5q−27`:
+**PROVEN** modulo Lev/FLP + Claim A, boundary step analytic, no
+finite check ([`claim-c-direct.md`](claim-c-direct.md)); not
+Lean-formalised. Full boundary exclusion: **COMPUTATIONALLY
+VERIFIED** ([`boundary-exclusion.md`](boundary-exclusion.md)),
+purely analytic form **UNRESOLVED**. `4/9`, Lean formalization of
+Claims B/C, originality, and the full conjecture: **UNRESOLVED**.
+Finite filter evidence (`m=109`: `h≥16` or no example; `m=90`:
+`h≥15` or none) is **COMPUTATIONALLY VERIFIED** in finite scope
+only and proves no general statement.
