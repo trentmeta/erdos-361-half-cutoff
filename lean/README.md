@@ -1,10 +1,51 @@
-# Lean formalization — main theorem `q ≥ 23`
+# Lean formalization — Claim A only (`q ≥ 23`)
 
-Status: **FORMALLY VERIFIED** (Lean 4.15.0 core, no Mathlib).
-AI systems assisted with the formalization; the Lean kernel checked it.
-No novelty claim. The `q ≥ 15` computer-assisted extension, finite
-ranges, and the `2/5`–`5/12` dichotomy are **not** formalized here
-(**COMPUTATIONALLY VERIFIED** / **PROVEN** separately; see `../STATUS.md`).
+Status: Claim A is **FORMALLY VERIFIED** (Lean 4.15.0 core, no
+Mathlib). AI systems assisted with the formalization; the Lean
+kernel checked it. No novelty, priority, first, or strongest-known
+claim is made; originality is **UNRESOLVED** (see
+[`../prior-art.md`](../prior-art.md)). This is a respectful
+continuation of existing Erdős #361 research; Cinna Davis's
+eventual exact formula and restricted-sum work are credited
+prominently, generally, in [`../ACKNOWLEDGMENTS.md`](../ACKNOWLEDGMENTS.md)
+(Davis §4 is not cited for the saturation step, equation (4)/Lemma
+T4, the jump window, `ν≥0`, or the boundary step); Zhuang–Li–Cai–Yang
+§15 Question 3 p. 56, Alon (1987), Matijasevick, Lev, and
+Freiman–Low–Pitman are credited there and in the proof files. No
+collaboration or endorsement is implied.
+
+**Scope — exactly what is and is not in Lean:**
+
+- **Claim A** (`5h>2q−3`, `q≥23`): **PROVEN**
+  ([`../proof/corrected-proof.md`](../proof/corrected-proof.md))
+  and **FORMALLY VERIFIED** here. This is the only claim the Lean
+  files formalize.
+- **Claim B** (dichotomy branch `e>0 ⇒ 12h≥5q−27`, `12h≥5q−9` if
+  `w≥2`): **PROVEN** modulo the cited classical Lev /
+  Freiman–Low–Pitman theorems
+  ([`../proof/claim-b-supplement.md`](../proof/claim-b-supplement.md),
+  summary [`../proof/dichotomy-5-12.md`](../proof/dichotomy-5-12.md)).
+  **Not** Lean-formalised.
+- **Claim C** (unconditional `12h≥5q−27`, `q≥23`,
+  `liminf h/|H|≥5/12`): **PROVEN** modulo Claim B (Lev/FLP)
+  together with Claim A; the boundary step is analytic and needs
+  no finite check
+  ([`../proof/claim-c-direct.md`](../proof/claim-c-direct.md)).
+  **Not** Lean-formalised; "Lean-verified 5/12" is not justified.
+- **Full boundary exclusion** (`e∈{−2,−1,0}` impossible, all `w`,
+  `q≥23`; stronger than Claim C, not needed for it):
+  **COMPUTATIONALLY VERIFIED** (analytic reductions plus exact
+  finite stages,
+  [`../proof/boundary-exclusion.md`](../proof/boundary-exclusion.md)).
+  **Not** Lean-formalised, and not purely analytic
+  (**UNRESOLVED** in purely analytic form).
+- The `q≥15` computer-assisted extension and finite-range
+  computations are likewise **not** formalized here.
+
+Lean formalization of Claims B/C, `4/9`, sharpness of `5/12`,
+originality, external review, and the full conjecture remain
+**UNRESOLVED**. See [`../STATUS.md`](../STATUS.md) for the full
+label table.
 
 Main theorem `omission_bound` in `Assembly.lean`: for
 `qOf m = (m+2)/3 = ceil(m/3) ≥ 23`, nodup `A ⊆ [1,m]`, `Safe m A`
@@ -22,7 +63,7 @@ statement port). Zero `sorry`/`admit`/custom axioms in proved material
 (words occur only in header comments); `#print axioms` shows only
 `propext, Classical.choice, Quot.sound`.
 
-Build (with Lean 4.15.0 on PATH):
+Build (with Lean 4.15.0 on PATH, run from this `lean/` directory):
 
 ```bash
 lean Core.lean -o Core.olean
