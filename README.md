@@ -6,7 +6,10 @@
 > modulo cited Lev/Freiman–Low–Pitman (Claim B) together with Claim A;
 > the boundary step is analytic and needs no finite check
 > ([proof/claim-c-direct.md](proof/claim-c-direct.md)). Claims B/C are
-> not Lean-formalized. Full boundary exclusion is separately
+> not Lean-formalized. The [sharper finite bound](proof/sharper-finite-bound.md)
+> gives `12h ≥ 5q−12` at the same cutoff, with the same cited dependence
+> and no finite search. It is not Lean-formalized.
+> Full boundary exclusion is separately
 > **COMPUTATIONALLY VERIFIED** and not needed for the bound.
 > Originality **UNRESOLVED** — no claim
 > of novelty, priority, first, or strongest known result is made. This work
