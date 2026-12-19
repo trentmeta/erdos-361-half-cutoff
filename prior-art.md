@@ -1,10 +1,11 @@
 # Prior art and attribution
 
-Checks dated 2026-12-18. **Originality / priority / first / strongest:
+Checks dated 2026-12-18, narrowed 2026-12-19. **Originality / priority / first / strongest:
 UNRESOLVED, not claimable.** No equivalent explicit finite omission bound
 `5h > 2q−3`, explicit `2/5` omission fraction for `H = [floor(2m/3), m]`
 (`|H| = q+1`, conditional on `|A| ≥ q+2`), or comparable explicit threshold
-was found in the sources opened or searches run. Absence of evidence is not
+or the `5/12` dichotomy/unconditional bound below, was found in the
+sources opened or searches run. Absence of evidence is not
 proof of absence: differently normalised statements, unindexed/private
 repositories, and non-English or paywalled literature could still contain an
 equivalent or stronger explicit statement. No "first", "strongest known",
@@ -30,8 +31,12 @@ this explicit finite-threshold study; step-level correspondence with any
 specific step of the corrected proof is **UNRESOLVED** pending verification,
 so no step-level borrowing is asserted and the general credit is not omitted.
 Davis supplements opened (proof, review, range, transitions, middle, gaps)
-are asymptotic/`o(1)` in the parts read; ChanTinPing antecedents are credited
-through Davis's citations, primaries not fully read (see blockers).
+are asymptotic/`o(1)` in the parts read. On 2026-12-19 the Principia
+and ChanTinPing primaries and Davis proof/review/supplements (stated
+scope) were read: no equivalent explicit bound or dichotomy was
+found, and Davis §4 is general credit only, not a citation for
+saturation, equation (4)/T4, the jump window, `ν≥0`, or the boundary
+step (see blockers for what remains unchecked).
 
 ### Zhuang, Li, Cai and Yang — arXiv:2612.28414 (17 Dec 2026)
 
@@ -87,15 +92,17 @@ correct and is not a literature-priority claim.
 | Alon `(1/3+o(1))m` | Existing, refereed, 1987 |
 | Matijasevick asymptotic/inverse | Existing, arXiv 12 Nov 2026 |
 | Davis eventual exact formula; §4 restricted-sum; supplements | Existing, Davis project 11 Dec 2026, unrefereed, no effective threshold |
-| ChanTinPing lower-envelope constructions | Existing antecedent via Davis citations; primary not fully read |
+| ChanTinPing lower-envelope constructions | Existing antecedent; primary read 2026-12-19 (stated scope), no equivalent bound found |
 | Zhuang et al. asymptotic formula; §15 Q3 finite question p. 56 | Existing, arXiv 17 Dec 2026; Q3 live-verified 2026-12-18 |
 | Quarter bound; `9/26` asymptotic bound | This repository, self-published, unrefereed |
 | `5h > 2q−3`, `q ≥ 23` analytic | This project, **PROVEN** by corrected proof, conditional, `2/5` from below |
 | Same bound `q ≥ 15`; `5 ≤ q ≤ 14` | **COMPUTATIONALLY VERIFIED** extensions |
 | `F(218) = 38` independent recomputation | **COMPUTATIONALLY VERIFIED** |
 | Lean main theorem `q≥23` | This project, **FORMALLY VERIFIED** |
-| `2/5`–`5/12` dichotomy, `q≥23` | This project, **PROVEN** modulo Lev/FLP; boundary unresolved |
-| Originality; unconditional constant `>2/5` | **UNRESOLVED** |
+| `2/5`–`5/12` dichotomy (Claim B), `q≥23` | This project, **PROVEN** modulo Lev/FLP ([proof/claim-b-supplement.md](proof/claim-b-supplement.md)) |
+| Unconditional `12h≥5q−27`, `q≥23` (Claim C) | This project, **PROVEN** modulo Lev/FLP (Claim B) + Claim A; boundary step analytic, no finite check ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalised |
+| Full boundary exclusion `e∈{−2,−1,0}`, `q≥23` | This project, **COMPUTATIONALLY VERIFIED** (computer-assisted; stronger than Claim C, not needed for it) |
+| Originality | **UNRESOLVED** (gate narrowed 2026-12-19: Principia/ChanTinPing/Davis primaries read, DataCite title queries and OEIS quoted-phrase searches run, exact-value searches run, no equivalent found; Beyer de Ryke full text, Henriksson primary, authenticated GitHub code search, direct Zenodo/GitLab API, OEIS values/clones still unchecked — see blockers) |
 
 Method ingredients (deficit/complementary pair matchings, Lev/FLP
 restricted-sum bounds, subset-sum gap criterion) are known; the specific explicit assembly
@@ -104,16 +111,37 @@ was not found elsewhere in the sources checked. Method originality remains
 
 ## Remaining prior-art blockers
 
-1. Principia Math / Beyer de Ryke primary PDF and ChanTinPing main/S2–S6:
-   located, text not extracted/read in full.
-2. Davis supplements not exhaustively opened; Davis §4 step-level
-   correspondence unverified.
-3. Authenticated GitHub code search, deeper GitLab, Zenodo API, OEIS/clones
-   direct queries: only web-search negatives so far.
-4. Non-English / paywalled literature and differently normalised explicit
-   bounds: unchecked.
-5. External mathematical review of the corrected `q ≥ 23` proof and
-   dichotomy manuscript: not yet done.
+1. Beyer de Ryke full text and Henriksson primary: not read.
+   (Principia and ChanTinPing primaries were read 2026-12-19 in
+   stated scope; no equivalent bound/dichotomy found.) Narrowed
+   2026-12-19, still blockers: Beyer artefacts pinned — July note
+   `basile7_1.pdf` and a revised manuscript
+   `erdos_361_arithmetic_oscillations.pdf` — neither rendered as
+   text; secondary sources attribute dichotomy/subsequence limits
+   (`c=1/2, 3/4`), no explicit omission bound. Henriksson pinned
+   to v1.1, 8 Dec 2026 (exact finite recurrence + variational
+   leading term, secondary sources); primary PDF not read, so
+   whether it yields an explicit omission bound is unverified.
+2. Davis supplements not exhaustively opened beyond stated scope;
+   Davis §4 credited generally only.
+3. Authenticated GitHub code search: not done. Direct Zenodo
+   records API: attempted 2026-12-19, HTTP 403, not done; direct
+   GitLab API: blocked in the fetch tool, not done (web-search
+   negative only). Partial cover the same day: DataCite title
+   queries (`"Erdos 361"`: 0 records; `"forbidden subset sums"`:
+   2, incl. a dated Zenodo Lev-line record, abstract with no
+   omission bound) and direct OEIS quoted-phrase searches
+   (`"Erdos 361"`, `"subset summing to 2n"`: no results; no
+   relevant sequence located). OEIS values/clones and full
+   Zenodo/GitLab coverage remain unchecked; metadata/search
+   negatives are not proof of absence. Exact-value searches for
+   `5h>2q−3`, `12h≥5q−27`, `12h≥5q−9`, `F(218)=38` and normalised
+   variants (2026-12-19) found no equivalent outside this
+   project; search-engine negatives only.
+4. Non-English / paywalled literature and differently normalised
+   explicit bounds: unchecked.
+5. External mathematical review of Claims A/B/C: not yet done.
+   Repeat the prior-art search before any announcement.
 
 Until these close, the ceiling wording is: an explicit-threshold structural
 bound, prior work cited as above, **no claim of novelty, priority, or

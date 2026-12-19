@@ -1,6 +1,6 @@
 # Status and verification labels
 
-Date of this status: 2026-12-18. Labels used throughout this repository:
+Date of this status: 2026-12-19. Labels used throughout this repository:
 **PROVEN / FORMALLY VERIFIED / COMPUTATIONALLY VERIFIED / CONJECTURED /
 UNRESOLVED / REFUTED**. Computational evidence is never presented as general
 proof except where an analytic reduction plus exhaustive finite enumeration
@@ -29,18 +29,20 @@ is conditional on `|A| ≥ q+2` (sharp: `A = H`, `h = 0`). `2/5` is optimal
 for the untruncated proof method; problem-sharpness is **UNRESOLVED** and
 finite evidence suggests it is only method-optimal (see verification index).
 
-## Past `2/5`: dichotomy proven, boundary unresolved
+## Past `2/5`: Claims B and C, and full boundary exclusion
 
 | Statement | Label |
 |---|---|
-| Dichotomy `q≥23`: `e=5h−2q≤0` or `12h≥5q−27` | **PROVEN** modulo cited Lev/Freiman–Low–Pitman (`proof/dichotomy-5-12.md`) |
-| `w≥2, e>0 ⇒ 12h≥5q−9`; `w≤1, e>0 ⇒ 12h≥5q−27` | **PROVEN** (same basis) |
+| Dichotomy (Claim B) `q≥23`: `e=5h−2q≤0` or `12h≥5q−27` | **PROVEN** modulo cited Lev/Freiman–Low–Pitman ([proof/claim-b-supplement.md](proof/claim-b-supplement.md); summary [proof/dichotomy-5-12.md](proof/dichotomy-5-12.md), not standalone) |
+| `w≥2, e>0 ⇒ 12h≥5q−9`; `w≤1, e>0 ⇒ 12h≥5q−27` | **PROVEN** (same basis; `w≤1` uses no restricted-sum citation) |
+| Unconditional `12h≥5q−27`, `q≥23`, `liminf h/|H|≥5/12` (Claim C) | **PROVEN** modulo Claim B (Lev/FLP) + Claim A; boundary step analytic, finite boundary checks unnecessary ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalised |
 | Joint input `ν≥0` in `w≥2` (both jump cases) | **PROVEN** |
 | Excess inequality route to joint input | **REFUTED** abstractly; not used |
 | Truncated equation (4), Lemma T4 exact form | **PROVEN** (explicit hypotheses; independently verified) |
 | Density/size/range-only improvement past T4 loss | **REFUTED** (top-interval AP examples attain the loss) |
-| Unconditional constant `> 2/5`; boundary `e∈{−2,−1,0}` exclusion; `4/9` | **UNRESOLVED** |
-| Lean formalization of dichotomy | **UNRESOLVED** (not attempted) |
+| Full boundary exclusion `e∈{−2,−1,0}`, all `w`, `q≥23` (stronger than Claim C; not needed for it) | **COMPUTATIONALLY VERIFIED** ([proof/boundary-exclusion.md](proof/boundary-exclusion.md); checkers + expected outputs in [verification/boundary-results.md](verification/boundary-results.md)) |
+| `4/9`; purely analytic full boundary exclusion; `5/12` sharpness | **UNRESOLVED** |
+| Lean formalization of Claims B/C | **UNRESOLVED** (no B/C Lean theorem in this repository; Lean is Claim A only, [lean/README.md](lean/README.md)) |
 
 Exact-constant corrections are part of the record: actual-range loss
 `≤3e+2` as first stated was **REFUTED** and repaired to `≤3e+4`
@@ -81,12 +83,20 @@ eventual exact formula if correct; not a literature-priority claim.
 ## Attribution status
 
 Davis (eventual formula; Section 4 restricted-sum generally, not cited
-for the saturation step), Zhuang–Li–Cai–Yang §15 Question 3 p. 56
+for the saturation step, equation (4)/Lemma T4, the jump window,
+`ν≥0`, or the boundary step), Zhuang–Li–Cai–Yang §15 Question 3 p. 56
 (live-verified 2026-12-18), Alon (1987), Matijasevick, and Lev /
-Freiman–Low–Pitman (restricted-sumset theorems) are credited in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) and
-[prior-art.md](prior-art.md). Davis §4 step-level correspondence:
-**UNRESOLVED** pending proof-agent verification — cite generally only.
-Prior-art gate: narrowed, not closed; originality **UNRESOLVED**.
+Freiman–Low–Pitman (restricted-sumset theorems) are credited in
+[ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) and
+[prior-art.md](prior-art.md). Davis §4 is credited generally only.
+Prior-art gate: narrowed 2026-12-19 (Principia/ChanTinPing/Davis
+primaries read in stated scope; Beyer/Henriksson artefacts pinned
+but primaries unread; DataCite/OEIS direct queries and exact-value
+searches run, no equivalent found), not closed — Beyer de Ryke
+full text, Henriksson primary, authenticated GitHub code search,
+direct Zenodo/GitLab API (403/blocked), OEIS values/clones, and
+non-English/paywalled sources remain unchecked; originality
+**UNRESOLVED**. External review: **UNRESOLVED**.
 
 ## AI assistance
 

@@ -1,8 +1,13 @@
 # Erdős #361: the even half-cutoff question
 
 > **Status:** explicit finite omission bound **PROVEN** for `q ≥ 23`
-> (corrected proof, not peer-reviewed) and **FORMALLY VERIFIED** in Lean;
-> `2/5`–`5/12` dichotomy **PROVEN** modulo cited Lev/Freiman–Low–Pitman.
+> (corrected proof, not peer-reviewed) and **FORMALLY VERIFIED** in Lean
+> (Claim A only). Unconditional `12h ≥ 5q−27` (`5/12`) **PROVEN**
+> modulo cited Lev/Freiman–Low–Pitman (Claim B) together with Claim A;
+> the boundary step is analytic and needs no finite check
+> ([proof/claim-c-direct.md](proof/claim-c-direct.md)). Claims B/C are
+> not Lean-formalized. Full boundary exclusion is separately
+> **COMPUTATIONALLY VERIFIED** and not needed for the bound.
 > Originality **UNRESOLVED** — no claim
 > of novelty, priority, first, or strongest known result is made. This work
 > does not resolve Erdős Problem #361 or the all-even exact-formula question.
@@ -44,8 +49,10 @@ every repair (including the equation-(2) endpoint edge `r=2, z=0`, the
 | Same bound, `q = 4` | **REFUTED** (explicit counterexamples, `m=11,12`) |
 | Main theorem in Lean, `q ≥ 23` (`lean/Assembly.lean`, `omission_bound`) | **FORMALLY VERIFIED** (Lean core, standard axioms only) |
 | Originality / priority / strongest | **UNRESOLVED** — not claimed |
-| Dichotomy: `e=5h−2q≤0` or `12h ≥ 5q−27`, `q ≥ 23` | **PROVEN** modulo Lev/FLP ([proof/dichotomy-5-12.md](proof/dichotomy-5-12.md)) |
-| Unconditional constant `> 2/5` / `4/9` | **UNRESOLVED** (boundary `e∈{−2,−1,0}` not excluded) |
+| Dichotomy (Claim B): `e=5h−2q≤0` or `12h ≥ 5q−27`, `q ≥ 23` | **PROVEN** modulo Lev/FLP ([proof/claim-b-supplement.md](proof/claim-b-supplement.md); [summary](proof/dichotomy-5-12.md)) |
+| Unconditional `12h ≥ 5q−27`, `q ≥ 23` (`liminf h/|H| ≥ 5/12`) (Claim C) | **PROVEN** modulo Lev/FLP (Claim B) + Claim A; boundary step analytic, no finite check ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalised |
+| Full boundary exclusion `e∈{−2,−1,0}`, all `w`, `q ≥ 23` (stronger; not needed for Claim C) | **COMPUTATIONALLY VERIFIED** (analytic reduction + exact finite filter; [proof/boundary-exclusion.md](proof/boundary-exclusion.md), [expected outputs](verification/boundary-results.md)) |
+| `4/9`; purely analytic full exclusion; Lean Claims B/C; sharpness | **UNRESOLVED** |
 | Full all-even conjecture | **UNRESOLVED** |
 
 Earlier results in this repository remain, with their own labels: the finite
@@ -78,8 +85,10 @@ researchers cited.
 - **Matijasevick** (arXiv:2611.17205) and other researchers — asymptotic and
   inverse results providing essential context.
 - **Lev; Freiman, Low and Pitman** — classical restricted-sumset theorems
-  used in the dichotomy saturation step (see proof file §5). Davis §4 is
-  not cited for that step (different statement).
+  used in the Claim B saturation step
+  ([proof/claim-b-supplement.md](proof/claim-b-supplement.md) §8).
+  Davis §4 is not cited for that step (different statement), nor for
+  equation (4)/Lemma T4, the jump window, `ν≥0`, or the boundary step.
 
 Existing results are cited as prior work in [prior-art.md](prior-art.md). Any
 contribution here is limited to the explicit arguments, verification, and
