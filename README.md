@@ -1,31 +1,114 @@
 # Erdős #361: the even half-cutoff question
 
-## Update: exact checks through 218 and a 9/26 omission bound
+> **Status:** explicit finite omission bound **PROVEN** for `q ≥ 23`
+> (corrected proof, not peer-reviewed) and **FORMALLY VERIFIED** in Lean;
+> `2/5`–`5/12` dichotomy **PROVEN** modulo cited Lev/Freiman–Low–Pitman.
+> Originality **UNRESOLVED** — no claim
+> of novelty, priority, first, or strongest known result is made. This work
+> does not resolve Erdős Problem #361 or the all-even exact-formula question.
+> See [STATUS.md](STATUS.md) for exact labels.
 
-Verified all 94 even targets from 32 through 218. Separately, we prove that any sequence of counterexamples with targets growing without bound would have to omit at least a 9/26 fraction (about 34.6%) of the standard interval in the limit. This does not settle the conjecture.
+This repository investigates an explicit finite structural restriction on
+hypothetical counterexamples in the half-cutoff case of Erdős Problem #361,
+as a respectful continuation of existing research (see
+[ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) and [prior-art.md](prior-art.md)).
 
-- [Read the 9/26 proof](stability/STABILITY.md)
-- [See all 94 results](stability/exact-32-through-218.csv)
-- [Reproduce the results](stability/README.md)
+## The bound
 
-## Earlier result: the finite quarter bound
+Let `q = ceil(m/3)`, `H = [floor(2m/3), m] ∩ Z`, so `|H| = q+1`. If
+`A ⊆ {1, …, m}` has no subset summing to `2m`, `|A| ≥ q+2`, and
+`h = |H \ A|`, then for `q ≥ 23`
 
-**Any counterexample in the even half-cutoff problem must omit at least a quarter of the standard interval.**
-
-For even n=2m≥32, put H={floor(2m/3),…,m}. If A is a subset of {1,…,m}, no subset of A sums to 2m, and A is larger than H, then
-
-    |H ∖ A| ≥ ceil(|H|/4).
-
-[Read the proof](QUARTER.md). Its two disjoint pair matchings force separate holes. At the boundary where they can share a single position, the count is still enough to get a contradiction. The exact inequality in the proof is 4|H ∖ A|>|H|−1, which is equivalent to the displayed bound because the quantities are integers.
-
-This excludes counterexamples close to the interval, not all counterexamples. It does **not** settle [the all-even n≥32 question](https://arxiv.org/pdf/2612.28414#page=56), establish a 40% bound, or claim priority. [Davis's eventual formula and restricted-sum argument](https://github.com/1337isnot1337/solved-conjectures/blob/d169ea9/results/erdos-361-critical/PROOF.md) are important prior work; the numerical threshold is a separate question.
-
-Run the supporting arithmetic check:
-
-```sh
-python3 quarter_checks.py
+```
+5h > 2q − 3,   equivalently   h ≥ ceil((2q − 2)/5).
 ```
 
-This check is not the proof. The mathematical argument is in the note. Project direction: Trent ([@trentmeta](https://github.com/trentmeta)). Proof development and checks were AI-assisted; this note has not been peer-reviewed.
+The omission fraction `h/|H|` therefore has limiting lower-bound constant
+`2/5 = 40%`, approached **from below** at finite `q` (denominator `|H| = q+1`,
+not `q`). The bound is conditional on `|A| ≥ q+2`, and that hypothesis is
+sharp: `A = H` is safe, has `|A| = q+1`, and `h = 0`. So this restricts
+hypothetical counterexamples; it does not say every safe set omits ~40% of `H`.
 
-Suggested citation: Trent (trentmeta), “A quarter-omission bound for the Erdős 361 half cutoff,” research note, December 2026. Cite the commit or revision you checked.
+Proof: [proof/corrected-proof.md](proof/corrected-proof.md). The original
+draft was **not** a complete standalone proof; the corrected proof documents
+every repair (including the equation-(2) endpoint edge `r=2, z=0`, the
+`w≥2` strict inequality `l_i ≥ q−h+1`, and the interval-covering gap lemma).
+
+### Verification labels
+
+| Statement | Label |
+|---|---|
+| `5h > 2q−3`, `q ≥ 23` | **PROVEN** analytically (corrected proof) |
+| Same bound, `q ≥ 15` | **COMPUTATIONALLY VERIFIED** (computer-assisted extension) |
+| Same bound, `5 ≤ q ≤ 14` | **COMPUTATIONALLY VERIFIED** (exact finite search) |
+| Same bound, `q = 4` | **REFUTED** (explicit counterexamples, `m=11,12`) |
+| Main theorem in Lean, `q ≥ 23` (`lean/Assembly.lean`, `omission_bound`) | **FORMALLY VERIFIED** (Lean core, standard axioms only) |
+| Originality / priority / strongest | **UNRESOLVED** — not claimed |
+| Dichotomy: `e=5h−2q≤0` or `12h ≥ 5q−27`, `q ≥ 23` | **PROVEN** modulo Lev/FLP ([proof/dichotomy-5-12.md](proof/dichotomy-5-12.md)) |
+| Unconditional constant `> 2/5` / `4/9` | **UNRESOLVED** (boundary `e∈{−2,−1,0}` not excluded) |
+| Full all-even conjecture | **UNRESOLVED** |
+
+Earlier results in this repository remain, with their own labels: the finite
+quarter bound (`QUARTER.md`) and the asymptotic `9/26` bound
+(`stability/STABILITY.md`, `liminf h/|H| ≥ 9/26`, asymptotic only,
+unrefereed). The explicit `2/5` bound is stronger in constant and explicitness
+within the same conditional class (`2/5 − 9/26 = 7/130`); that comparison is
+against this repository's own prior bound, not a literature-priority claim.
+
+## Prior work and attribution
+
+This project was motivated by, and is a respectful continuation of, existing
+research. It is not presented as competing with, correcting, or surpassing
+any of it, and it does not imply collaboration with or endorsement by the
+researchers cited.
+
+- **Cinna Davis** — eventual exact formula for this boundary case and
+  restricted-sum arguments (including the Section 4 restricted-sum argument,
+  credited generally; step-level correspondence is still being verified).
+  Davis's eventual result is stronger asymptotically/eventually if correct,
+  with no explicit threshold claimed; the present project concerns explicit
+  finite structure.
+- **Zhuang, Li, Cai and Yang** (arXiv:2612.28414, 17 Dec 2026) — Section 15,
+  Question 3 (page 56) asks whether `F_{1/2}(n) = ceil(n/6)+1` holds for all
+  even `n ≥ 32`, crediting Davis's eventual formula and identifying the
+  threshold 32 as the open part. Verified live 2026-12-18 (abstract, HTML
+  §15, PDF p. 56). No explicit omission bound is stated there.
+- **Noga Alon (1987)** — classical refereed asymptotic result
+  `(1/3+o(1))m` for this case; no explicit threshold or omission fraction.
+- **Matijasevick** (arXiv:2611.17205) and other researchers — asymptotic and
+  inverse results providing essential context.
+- **Lev; Freiman, Low and Pitman** — classical restricted-sumset theorems
+  used in the dichotomy saturation step (see proof file §5). Davis §4 is
+  not cited for that step (different statement).
+
+Existing results are cited as prior work in [prior-art.md](prior-art.md). Any
+contribution here is limited to the explicit arguments, verification, and
+exposition in this repository, subject to the label stated for each result.
+
+## Computation records (read by run and scope)
+
+Finite computation claims come from separate runs and must not be conflated:
+
+- The earlier draft reported two exact searches agreeing on **93 even
+  targets, 32–216**, treating 218 as the next target. That is the draft's
+  record; it did not cover 218.
+- This repository subsequently assembled **94 even targets, 32–218**, from
+  three supporting-run segments (`stability/exact-32-through-218.csv`:
+  32–148, 150–178, 180–218).
+- `F(218) = 38` has been **independently recomputed**
+  (**COMPUTATIONALLY VERIFIED**; `F(218) = 39` is **REFUTED** — 39 is the
+  ruled-out counterexample size `q+2` at `m=109`, `q=37`).
+- The full 32–218 table as a whole is **UNRESOLVED** as independently
+  reproduced evidence pending solver-code audit / independent rerun. Do not
+  read "verified through 218" as independently reproduced for every target.
+
+## AI assistance
+
+AI systems assisted with proof auditing, counterexample search, computation,
+and drafting. Claims are labelled by actual verification status
+(**PROVEN / FORMALLY VERIFIED / COMPUTATIONALLY VERIFIED / CONJECTURED /
+UNRESOLVED / REFUTED**), and computational evidence is distinguished from
+proof. This note has not been peer-reviewed.
+
+Project direction: Trent ([@trentmeta](https://github.com/trentmeta)).
+Suggested citation: cite the commit or revision you checked.
