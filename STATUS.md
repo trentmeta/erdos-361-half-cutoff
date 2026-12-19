@@ -36,6 +36,7 @@ finite evidence suggests it is only method-optimal (see verification index).
 | Dichotomy (Claim B) `q≥23`: `e=5h−2q≤0` or `12h≥5q−27` | **PROVEN** modulo cited Lev/Freiman–Low–Pitman ([proof/claim-b-supplement.md](proof/claim-b-supplement.md); summary [proof/dichotomy-5-12.md](proof/dichotomy-5-12.md), not standalone) |
 | For `q≥23` and `e>0`: `w≥2 ⇒ 12h≥5q−9`; `w≤1 ⇒ 12h≥5q−27` | **PROVEN** (same basis; `w≤1` uses no restricted-sum citation) |
 | Unconditional `12h≥5q−27`, `q≥23`, `liminf h/|H|≥5/12` (Claim C) | **PROVEN** modulo Claim B (Lev/FLP) + Claim A; boundary step analytic, finite boundary checks unnecessary ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalised |
+| Sharper finite bound `12h ≥ 5q−12`, `q ≥ 23` | **PROVEN** analytically relative to existing lemmas, modulo cited Lev/Freiman–Low–Pitman dependence of the `w≥2, e>0` branch (proof/sharper-finite-bound.md); not Lean-formalized, no finite search needed, does not change limiting fraction `5/12`, does not settle Erdős #361, no sharpness/priority/novelty claim, not peer-reviewed |
 | Joint input `ν≥0` in `w≥2` (both jump cases) | **PROVEN** |
 | Excess inequality route to joint input | **REFUTED** abstractly; not used |
 | Truncated equation (4), Lemma T4 exact form | **PROVEN** (explicit hypotheses; independently verified) |
