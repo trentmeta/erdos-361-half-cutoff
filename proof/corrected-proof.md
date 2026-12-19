@@ -31,7 +31,7 @@ Then `c = floor(2m/3)` (check the three residue classes), `H = [c,m]`,
 A "hole" is an index `d ∈ [0,q]` with `m−d ∉ A`; there are `h` holes.
 `ΣV` denotes subset sums of `V`, including `0`.
 The equivalence `5h > 2q−3 ⟺ h ≥ ceil((2q−2)/5)` is integer arithmetic:
-`5h > 2q−3 ⟺ 5h ≥ 2q−2`.
+`5h > 2q−3 ⟺ 5h ≥ 2q−2 ⟺ h ≥ ceil((2q−2)/5)`.
 
 The bound is conditional on `|A| ≥ q+2`. It is sharp in that hypothesis:
 `A = H` is safe (two elements sum to at most `2m−1`; the three smallest sum
@@ -217,7 +217,7 @@ Since `B ⊆ ΣX` with elements `≤ 2h < q`,
 With `s ≤ 2h` and `T ≥ p`, `a = p+w ≤ 3h−q+1`.
 By (2), `|Y| ≥ s/2 + 1 − a ≥ (3q−7h)/2 ≥ 7/2` (using `q ≥ (5h+3)/2`
 and `h ≥ 5`), so `|Y| ≥ 2` and (4) applies:
-`h ≥ 2|Y| + |B| − 4 ≥ s + 2 − 2a + w + T − 1 − 4 = q − h + 2T − 2p − 4
+`h ≥ 2|Y| + |B| − 4 ≥ s + 2 − 2a + w + T − 1 − 4 ≥ q − h + 2T − 2p − 4
 ≥ q − h − 4` (since `2T−2p = p(p−1) ≥ 0`).
 But `q > 2h+4` (for `h ≥ 6` from `q ≥ (5h+3)/2`; for `h = 5` from
 `q ≥ 15 > 14`), so `h > h`, contradiction. ∎
@@ -226,8 +226,9 @@ But `q > 2h+4` (for `h ≥ 6` from `q ≥ (5h+3)/2`; for `h = 5` from
 `h > 9`). Let `x` be the large entry and `σ` the small total. Then
 `σ ≤ h−1`, since `x ≥ h+1` and `x + σ ≤ 2h` by §4. Applying (2) to
 `z = σ ≤ h` (right side vanishes) gives `ceil(σ/2) ≤ p`, so
-`T ≤ σ ≤ 2p` and `p ≤ 3`. Also `x > h ≥ 5 > 2p = 2a−2` and `x ≤ q`, so
-by (3) `x ≥ 2h−2p`. All subset sums of `X` are `≤ 2h < q`, so
+`T ≤ σ ≤ 2p` and `p ≤ 3`. If `x≤2p`, then `h≥5` and `x>h` force
+`p=3`, `h=5`, `x=6`. But then `σ≥T=6`, contradicting `x+σ≤2h=10`.
+Thus `x>2p=2a−2` and `x≤q`, so by (3) `x ≥ 2h−2p`. All subset sums of `X` are `≤ 2h < q`, so
 `s = x + σ ≥ 2h − 2p + T`.
 The `≥ T+1` distinct values `x + t`, `t ∈ Σ(small)`, lie in `[x, 2h]`;
 take `B` to be those in the window `[4h−q, 2h]`. Note
@@ -313,7 +314,7 @@ Write excesses `e_i = x_i − i ≥ 0`. They are nondecreasing
 - `p = 2`: gap `≤ 2 < 2h−4` for `h ≥ 8`. Contradiction.
 
 Thus `w = 0` is impossible for `h ≥ 8`. Combined with §6 (`h ≥ 5`
-suffices there) and `h ≥ (q−1)/3 ≥ 8` for `q ≥ 23`, all cases contradict
+suffices there) and `h ≥ ceil((q−1)/3) ≥ 8` for `q ≥ 23`, all cases contradict
 `5h ≤ 2q−3`. Hence `5h > 2q−3` for `q ≥ 23`, and in particular for the
 frozen `q ≥ 37`. ∎ **PROVEN (analytic).**
 

@@ -1,6 +1,6 @@
 # Strengthened omission bound: a quarter of the top interval, to rounding
 
-**Claim.** Let n=2m≥32, let a=floor(2m/3), t=m−a, and H=[a,m]∩Z. If A⊆[1,m] avoids 2m as a sum of distinct elements and |A|>|H|, then k=|H\A| satisfies **4k>t**. Equivalently at least ceil(|H|/4) members of H must be missing, since |H|=t+1 and 4k is an integer. This is stronger than the initial one-fifth result in PROOF.md, weaker than the proposed 40%, and not a proof of the all-n maximality question.
+**Claim.** Let n=2m≥32, let a=floor(2m/3), t=m−a, and H=[a,m]∩Z. If A⊆[1,m] avoids 2m as a sum of distinct elements and |A|>|H|, then k=|H\A| satisfies **4k>t**. Equivalently at least ceil(|H|/4) members of H must be missing, since |H|=t+1 and 4k is an integer. This is stronger than the initial one-fifth result in PROOF.md, weaker than the later explicit bound in [Claim A](proof/corrected-proof.md) on that result’s range, and not a proof of the all-n maximality question.
 
 ## 1. A low sum and a large outsider force holes in different places
 
@@ -22,4 +22,4 @@ Let M=|A∩[2k+1,v]|. If M≥v−a+2=t−T+1≥3, then its smallest two elements
 
 Let h be the number of holes in (v,m]. Comparing |A| to |H| using the middle-block bound gives e≥h+1. If E is empty this is already impossible. Otherwise S≥(h+1)(h+2)/2≥2h+1, and 2T−2h−1=2p+2e−2h−1≥2p+1≥S. Consequently S lies in [2h+1,2T−2h−1], the range of guaranteed surviving pair sums in the top deficits [0,T]. Reflect back and add all of E to the two selected top elements to obtain sum 2m, contradiction. This proves the claim including the exact rounding.
 
-Scope: [Zhuang–Li–Cai–Yang §15(3)](https://arxiv.org/pdf/2612.28414#page=56) asks for maximality at every even n≥32. Their finite search and Davis's eventual result do not by themselves give that threshold. This is a finite conditional exclusion, not a novelty claim or a resolution. Source text for the 40% draft was not recovered. The quarter bound does not imply or refute it in the intended range. AI assisted in developing and checking this proof.
+Scope: [Zhuang–Li–Cai–Yang §15(3)](https://arxiv.org/pdf/2612.28414#page=56) asks for maximality at every even n≥32. Their finite search and Davis's eventual result do not by themselves give that threshold. This is a finite conditional exclusion, not a novelty claim or a resolution. See [Claim A](proof/corrected-proof.md) for the later, stronger explicit bound on its stated range. AI assisted in developing and checking this proof.

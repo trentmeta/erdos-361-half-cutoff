@@ -46,9 +46,19 @@ void dfs(int start,int chosen,const Bits& sigma){
   }
 }
 int main(int argc,char**argv){
-  // args: m h [cap]
-  m=atoi(argv[1]); h=atoi(argv[2]); if(argc>3) cap=atoll(argv[3]);
-  q=(m+2)/3; int c=m-q; S=h+1;
+  auto parse = [](const char* s, long long& out) {
+    char* end=nullptr;
+    errno=0;
+    out=strtoll(s,&end,10);
+    return !errno && end!=s && *end=='\0';
+  };
+  long long M,H;
+  if(argc<3 || argc>4 || !parse(argv[1],M) || !parse(argv[2],H)
+     || M<1 || M>191 || H<0 || H>191 || 2*H>=(M+2)/3 || (argc==4 && (!parse(argv[3],cap) || cap<1))){
+    fputs("usage: boundary_filter m h [positive_cap]; require m in [1,191] and 0 <= 2h < q\n",stderr);
+    return 2;
+  }
+  m=(int)M; h=(int)H; q=(m+2)/3; int c=m-q; S=h+1;
   int lo=2*h+1, hi=2*q-2*h-1;
   for(int x=1;x<c;x++) if(x<lo||x>hi) elems.push_back(x);
   auto setbit=[&](Bits& b,int t){ b.w[t/64]|=1ULL<<(t%64); };
@@ -63,5 +73,6 @@ int main(int argc,char**argv){
     m,q,3*q-m,h,5*h-2*q,nodes,survivors,(int)capped,sec,
     capped?"UNRESOLVED(node cap)":(survivors==0?"ZERO => (m,h) impossible":"SURVIVORS need completion check"));
   for(auto&k:kept){ printf("  C="); for(int x:k) printf("%d ",x); printf("\n"); }
-  return 0;
+  if(capped) return 3;
+  return survivors ? 1 : 0;
 }

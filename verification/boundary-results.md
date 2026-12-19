@@ -26,6 +26,7 @@ Run each binary on all 18 `(m,h)` pairs left by the analytic
 reduction (`e=−2` is excluded analytically and needs no case):
 
 ```bash
+set -e
 for pair in "69 9" "68 9" "67 9" "83 11" "82 11" "97 13" \
             "75 10" "74 10" "73 10" "90 12" "89 12" "88 12" \
             "105 14" "104 14" "103 14" "119 16" "118 16" "133 18"; do
@@ -33,6 +34,8 @@ for pair in "69 9" "68 9" "67 9" "83 11" "82 11" "97 13" \
   /tmp/boundary_verify2 $pair
 done
 ```
+
+For these C++ checks, exit 0 means completed with zero survivors; exit 1 means survivors require investigation, exit 2 means invalid input, and exit 3 means the first filter reached its cap. Any externally imposed timeout leaves the case unresolved.
 
 Expected: every line reports `survivors=0` (filter also
 `capped=0`). Recorded node counts: filter total 28,842,144 nodes

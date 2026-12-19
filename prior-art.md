@@ -56,8 +56,7 @@ Section 15 context (scoped to that context, not all 105 pages).
 
 Refereed classical result: maximum size of `A ⊆ {1,…,m}` with no subset
 summing to `2m` is `(1/3+o(1))m` (J. Number Theory 27, 196–205, Cor. 2.6;
-primary PDF opened). Asymptotic only; no explicit threshold, no omission
-fraction. Alon's construction interval is essentially `H`.
+primary PDF opened). Cor. 2.6 also supplies a finite cardinality bound for `m≥2`, but no numerical threshold for the exact formula or structural omission fraction. Alon's construction interval is essentially `H`.
 
 ### Matijasevick — arXiv:2611.17205 (12 Nov 2026)
 
@@ -111,17 +110,7 @@ was not found elsewhere in the sources checked. Method originality remains
 
 ## Remaining prior-art blockers
 
-1. Beyer de Ryke full text and Henriksson primary: not read.
-   (Principia and ChanTinPing primaries were read 2026-12-19 in
-   stated scope; no equivalent bound/dichotomy found.) Narrowed
-   2026-12-19, still blockers: Beyer artefacts pinned — July note
-   `basile7_1.pdf` and a revised manuscript
-   `erdos_361_arithmetic_oscillations.pdf` — neither rendered as
-   text; secondary sources attribute dichotomy/subsequence limits
-   (`c=1/2, 3/4`), no explicit omission bound. Henriksson pinned
-   to v1.1, 8 Dec 2026 (exact finite recurrence + variational
-   leading term, secondary sources); primary PDF not read, so
-   whether it yields an explicit omission bound is unverified.
+1. Beyer de Ryke’s [actual draft](https://drive.google.com/file/d/1ltZiJN3Z4CFcrjWuLHKrxjBtLqAvq4pA/view) was inaccessible in the audit. The GitHub file named `basile7_1.pdf` is a Principia-authored response, not Beyer’s primary text. The [Henriksson v1.1 primary, 8 Dec 2026](https://github.com/adkn-ox/erdos-number-theory-preprints/blob/219df9cc8dd0cfd1461c825643b48ac1f3aa37dc/erdos-361/Erdos-361-forbidden-subset-sums.pdf) was read in the audit: Theorem 1 and §8 give an exact recurrence, while §§2 and 7 address asymptotics. No equivalent structural omission bound was found in those claims. The Principia and ChanTinPing checks remain limited to their stated scope.
 2. Davis supplements not exhaustively opened beyond stated scope;
    Davis §4 credited generally only.
 3. Authenticated GitHub code search: not done. Direct Zenodo
@@ -140,7 +129,7 @@ was not found elsewhere in the sources checked. Method originality remains
    project; search-engine negatives only.
 4. Non-English / paywalled literature and differently normalised
    explicit bounds: unchecked.
-5. External mathematical review of Claims A/B/C: not yet done.
+5. A read-only AI audit of Claims A/B/C was completed at `bbae266`. Independent human review of these claims remains unresolved.
    Repeat the prior-art search before any announcement.
 
 Until these close, the ceiling wording is: an explicit-threshold structural

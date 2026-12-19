@@ -15,9 +15,9 @@ CONJECTURED, UNRESOLVED, REFUTED. Nothing here is peer-reviewed.
 | Statement | Label |
 |---|---|
 | Claim B: `q≥23, e>0 ⇒ 12h≥5q−27` | **PROVEN** modulo the cited Lev / Freiman–Low–Pitman theorems (§8), by the proof below |
-| Branch `w≥2, e>0 ⇒ 12h≥5q−9` | **PROVEN** modulo the same citations (§§6–8) |
-| Branch `w≤1, e>0 ⇒ 12h≥5q−27` | **PROVEN** (§5; no restricted-sum citation used) |
-| Lev Theorem 1 / Freiman–Low–Pitman Theorem A as quoted in §8 | **PROVEN** (classical; Lev primary checked; FLP as quoted in Lev Theorem A, original reference in §8) |
+| Branch `q≥23, w≥2, e>0 ⇒ 12h≥5q−9` | **PROVEN** modulo the same citations (§§6–8) |
+| Branch `q≥23, w≤1, e>0 ⇒ 12h≥5q−27` | **PROVEN** (§5; no restricted-sum citation used) |
+| Lev Theorem 1 / Freiman–Low–Pitman Theorem A as quoted in §8 | **PROVEN** (classical; Lev primary checked; FLP via Lev Theorem A and the original Theorem 1 linked in §8) |
 | Claim B in Lean | **UNRESOLVED** (not formalised; Lean covers Claim A, `5h>2q−3`, only) |
 | Boundary `e∈{−2,−1,0}` / unconditional bound | Not addressed here; see [`claim-c-direct.md`](claim-c-direct.md) (direct route) and [`boundary-exclusion.md`](boundary-exclusion.md) (stronger full exclusion, computer-assisted) |
 | Originality / novelty / priority / first / strongest | **UNRESOLVED**, not claimed |
@@ -157,7 +157,7 @@ and if `Y(z)` is nonempty then `Y(z)⊆E` and
 This is the point where the packaged dichotomy imported (2) from
 the corrected proof, whose §3 assumes `5h≤2q−3` (`e≤−3`). The proof
 below (Agent 13 §2; cf. Agent 7a §2) uses no sign hypothesis on
-`e`. Two things from the corrected proof do **not** carry over and
+`e`; it retains the geometric constraints `2h<q` and `2h≤q−5` in this regime. Two things from the corrected proof do **not** carry over and
 are not used: the right side of (2) vanishing for `z≤h` (that used
 `5h−2q+3≤0`), and the untruncated equation (4) window inclusion
 (that used `10h+3≤4q−3 ⟺ 5h≤2q−3`); §4 replaces the latter.
@@ -499,6 +499,8 @@ conservative `−15` suffices and is what is proved here.) ∎
 It remains **Case 4: `d=1`, `slack≤e−2`** (saturation), §8.
 
 ## 8. Saturation via Lev / Freiman–Low–Pitman
+
+Primary cross-check: [original Freiman–Low–Pitman, Theorem 1, p. 165](https://numdam.org/item/AST_1999__258__163_0.pdf#page=4). If the restricted sumset had size below `5k/2−5`, its integer excess above `2k−3` would be at most `(k−5)/2`. The theorem would put the normalized set in a progression of length at most `2k−3`; the gcd-one hypothesis forces step one, contradicting diameter at least `2k−2`.
 
 In Case 4, `Λ≤3e+2+r−slack`, so
 `h≥τ≥q−h−4+ν+extra−(3e+2+r−slack)`. A short rearrangement

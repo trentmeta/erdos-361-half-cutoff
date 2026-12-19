@@ -115,8 +115,8 @@ need neither `e>0` nor `5h≤2q−3`:
   `σ≤h<2h`, contradiction. ∎
 - **Crossing 2** (supplement §5): if `p≥1` and `σ>2a−2` then
   `3p+4w≥h−2e−3`. (Gap jump over the G2 interval
-  `(2a−2,2h−2e−4−2a)`, with the `v≥q−1` edge handled there;
-  the sign of `e` is not used.)
+  `(2a−2,2h−2e−4−2a)`. Here `v≤σ≤2h≤q−5`, so the
+  supplement’s `v≥q−1` edge does not occur.)
 - **Lemma T4** (supplement §4): let `Y⊆A` with `q<min Y`,
   `Y⊆E`, `k=|Y|≥2`, and let `B` be nonempty with `B⊆ΣX`,
   `B⊆[b_0,2h]`. With `U=2∧Y` (sums of two distinct elements),
@@ -238,16 +238,16 @@ Therefore `h≥q−h−4+ν−above`, i.e.
   `(h+2)/2≤5−ν≤5`, so `h≤8`, contradiction.
   **PROVEN** impossible, analytic, no computation.
 - **`e=−1`** (`h` odd, `h≥9`, `q=(5h+1)/2`):
-  `above=max(0,3(s−2h)+r+1)`. If `s≤2h−1`, `above=0` and (*)
+  `above≤max(0,3(s−2h)+r+1)`. If `s≤2h−1`, `above=0` and (*)
   gives `(h+1)/2≤4−ν≤4`, `h≤7`, contradiction. So `s=2h`,
-  `above=r+1`, and `h≤9+2r−2ν≤9+2r`. With `h` odd:
+  `above≤r+1`, and `h≤9+2r−2ν≤9+2r`. With `h` odd:
   `h=9` (`q=23`, any `r`), `h=11` (`q=28`, `r≥1`),
   `h=13` (`q=33`, `r=2`); i.e.
   `(q,h,r)∈{(23,9,0),(23,9,1),(23,9,2),(28,11,1),(28,11,2),(33,13,2)}`.
 - **`e=0`** (`h` even, `h≥10`, `q=5h/2`):
-  `above=max(0,3(s−2h)+r+3)`. If `s≤2h−2`, `above=0`,
-  `h/2≤4−ν≤4`, contradiction. If `s=2h−1`, `above=r`,
-  `h≤8+2r−2ν`. If `s=2h`, `above=r+3`, `h≤14+2r−2ν`.
+  `above≤max(0,3(s−2h)+r+3)`. If `s≤2h−2`, `above=0`,
+  `h/2≤4−ν≤4`, contradiction. If `s=2h−1`, `above≤r`,
+  `h≤8+2r−2ν`. If `s=2h`, `above≤r+3`, `h≤14+2r−2ν`.
   The union over both subcases (using `ν≥0`) is
   `h=10,12,14` with any `r∈{0,1,2}`; `h=16` with `r∈{1,2}`;
   `h=18` with `r=2`.
@@ -310,8 +310,8 @@ large entry; `x≤2h` by (1).
 entries one at a time starting from `x≤2h`, each partial sum is
 at most the previous partial sum (inductively `≤2h`) plus a
 small entry (`≤h`), hence `≤3h<3h−e` and `≤2q`, so (1) forces
-each partial sum `≤2h`; hence `x+σ≤2h`. If `e=0` and
-`x+σ≥3h`: every `t∈ΣP` has `x+t∉(2h,3h)` by (1), so
+each partial sum `≤2h`; hence `x+σ≤2h`. For `e=0`, (1) excludes `2h<x+σ<3h`.
+Still with `e=0`, suppose `x+σ≥3h`: every `t∈ΣP` has `x+t∉(2h,3h)` by (1), so
 `t≤2h−x` or `t≥3h−x`; since `σ≥3h−x>0`, consecutive subset
 sums of `P` jump a gap `≥h` (smallest `t≥3h−x` against the
 previous subset sum, which is `≤2h−x`), but `G≤h−p+1`, so
@@ -332,7 +332,7 @@ for `p≥6`).
 `B={x+t:t∈ΣP}⊆ΣX∩[x,2h]`, `|B|≥T+1` (translate of `ΣP`).
 Applicability: `s≤2h≤q−2`, so `Y⊆E` and
 `Y⊆[2q−2h,s+2h+2]⊆[2q−2h,4h+2]` once `Y` is nonempty; and
-`k≥ceil(s/2)+1−a=ceil(s/2)−p≥7` (`s>x>h>22`, `p≤5`), so `Y`
+`k≥ceil(s/2)+1−a=ceil(s/2)−p≥7` (`s≥x>h>22`, `p≤5`), so `Y`
 is nonempty and `k≥2`. T4 with `b_0=x` and the §0 caps gives
 `h≥2k+|B|−4−loss` with `2k≥s−2p≥x+T−2p` and
 `x≥2h−2e−6−2p`, so
@@ -369,8 +369,8 @@ under three necessary-condition stages:
    `h≥2k_min+|B|−4−max(0,2e+3+r)`; the checker keeps a
    candidate if this holds for some `r∈{0,1,2}` (the actual
    `r` is not fixed at this stage), which is conservative.
-   If `k_min<2` or `B=∅`, T4 is not applicable and the
-   candidate passes through — no silent assumption.
+   If `k_min<2` or `B=∅`, these data do not certify the hypotheses
+   needed to prune with T4, so the candidate passes through — no silent assumption.
 3. **C-filter:** write `C=A∖H`, `X=C∩[1,q]`, middle part
    `M=C∩(q,c)`. Since `|A|=|C|+q+1−h≥q+2`, `|C|≥h+1`; since
    `a≤7<h+1` (`h≥9`), deleting middle elements only reaches

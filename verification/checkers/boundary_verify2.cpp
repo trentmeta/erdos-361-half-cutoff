@@ -19,7 +19,19 @@ void dfs(int idx,int chosen,bitset<384> sig){
   dfs(idx+1,chosen,sig);
 }
 int main(int argc,char**argv){
-  m=atoi(argv[1]); h=atoi(argv[2]); q=(m+2)/3; int c=m-q; S=h+1;
+  auto parse = [](const char* s, long long& out) {
+    char* end=nullptr;
+    errno=0;
+    out=strtoll(s,&end,10);
+    return !errno && end!=s && *end=='\0';
+  };
+  long long M,H;
+  if(argc!=3 || !parse(argv[1],M) || !parse(argv[2],H)
+     || M<1 || M>191 || H<0 || H>191 || 2*H>=(M+2)/3){
+    fputs("usage: boundary_verify2 m h; require m in [1,191] and 0 <= 2h < q\n",stderr);
+    return 2;
+  }
+  m=(int)M; h=(int)H; q=(m+2)/3; int c=m-q; S=h+1;
   int lo=2*h+1,hi=2*q-2*h-1;
   for(int x=c-1;x>=1;--x) if(x<lo||x>hi) el.push_back(x);
   for(int t=lo;t<=hi;t++) Im[t]=1;
@@ -29,4 +41,5 @@ int main(int argc,char**argv){
   auto t0=chrono::steady_clock::now(); dfs(0,0,sig);
   double sec=chrono::duration<double>(chrono::steady_clock::now()-t0).count();
   printf("m=%d h=%d nodes=%lld survivors=%lld time=%.2fs\n",m,h,nodes,surv,sec);
+  return surv ? 1 : 0;
 }

@@ -33,8 +33,7 @@ Notation: `q=ceil(m/3)≥23`, `m=3q−r`, `r∈{0,1,2}`, `c=2q−r`,
 along hypothetical examples. Classification: **PROVEN modulo
 Claim B and its cited classical restricted-sum theorems
 (Lev / Freiman–Low–Pitman), together with Claim A**; the boundary
-step below is analytic and needs **no finite boundary checks and no
-computer assistance**. It is **not** FORMALLY VERIFIED: Lean covers
+step below is analytic and needs **no computation or finite search for validity**. It is **not** FORMALLY VERIFIED: Lean covers
 Claim A (`5h>2q−3`) only; Claims B and C are not Lean-formalised
 (see [`../lean/README.md`](../lean/README.md)). "Analytic" is
 justified only with the modulo-Claim-B qualifier; unqualified
@@ -147,12 +146,11 @@ assume `e≤−3`.
   Hence `≥|S|−L` elements of `S` lie in `[m,m+q]`; their
   complements to `2m` are distinct elements of `[m−q,m]=H` omitted
   from `A` (else, with the disjoint `E`-subset, they would sum to
-  `2m`). So `h≥|S|−L≥2k+|B|−4−L`. ∎ The loss is exactly the
-  top-end overflow `L≤5`.
+  `2m`). So `h≥|S|−L≥2k+|B|−4−L`. ∎ The only possible loss is top-end overflow, at most `L≤5`.
 
 ## 4. Case `w≥2`: boundary forces `h≤22`
 
-Two large entries sum to `>2h` and `≤4h≤2q`, so by (F) their sum is
+Index the large entries increasingly as `l_1<⋯<l_w`. Two large entries sum to `>2h` and `≤4h≤2q`, so by (F) their sum is
 `≥3h−e`; `3h−e` is even, so `l_i≥q−h+1=(3h−e)/2+1` for `i≥2`.
 Write `β=2h−l_2∈[0,h)`, `G` = {small entries `≤β`}, `J` = remaining
 small entries, `g=|G|`, `j=|J|`.
@@ -197,58 +195,43 @@ Identically `j≤1` and `σ_G≤β` (first prefix exceeding `β` gives
   `g=0,…,5`, worst case `a=g+2`) and `−2e−5−L≥−10` (worst
   `e=0,L=5`). Hence `h≤20<36`, contradiction. ∎
 
-## 6. Case `w=0`: `h≥43` impossible
+## 6. Case `w=0`: `h≤39` (in particular, `h≥43` impossible)
 
 All entries are `≤h`; `a=p`. Gap lemma: consecutive subset sums of
 `x_1<…<x_{p*}` differ by `≤G=max_i(x_i−S_{i−1})` (covering proof:
 corrected proof §7, restated in claim-b-supplement §5); the entry cap `x_i≤h−p*+i` and
 `S_{i−1}≥i(i−1)/2` give `G≤h−p*+1`.
 
-- Subcase `σ=sum(X)≤2h`: `p=0` is impossible by (2′) at `z=0`
-  (`1≤|Y(0)|≤max(0,−h+e+3)=0`). For `p≥1`,
-  `σ≥T_p≥2p−1>2p−2`. By (G2′) no subset sum lies in
-  `(2p−2,2h−2e−4−2p)` (elements of this interval are
-  `<2h−2e−4−2p≤2h`, since `−2e−4−2p≤−2p<0` for `p≥1`, so (G2′)
-  applies), and `σ` itself is `≥2h−2e−4−2p`. If `3p<h−2e−3` then
-  the interval is nonempty (gap bound `2h−2e−2−4p>2p+2e+4>0` in
-  this branch). Explicitly: let `u` be the greatest subset sum
-  `≤2p−2` (exists: `0`) and `v` the smallest subset sum `>2p−2`
-  (exists: `σ`); `u,v` are consecutive subset sums and
-  `v≥2h−2e−4−2p`, so they differ by
-  `≥2h−2e−2−4p>h−p+1≥G`, contradiction. Else `h≤3p+3` and
-  `T_p≤2h≤6p+6` give `p≤12`, `h≤39`. So `h≥40` is impossible
-  here. ∎
-- Subcase `σ>2h`: the first prefix exceeding `2h` is `≤3h` (steps
-  `≤h`) and `∉(2h,3h−e)` by (F). For `e<0` it lies in
-  `(2h,3h]⊂(2h,3h−e)`: impossible, so `σ≤2h` always. For `e=0` it
-  equals `3h` with previous prefix `2h` and step `h` (a previous
-  prefix exists since a single entry is `≤h<2h`), so `h∈X` and a
-  subset of `X'=X∖{h}` sums to `2h`. Moreover `sum(X')=2h`: if
-  `sum(X')≥3h`, prefixes of `X'` (steps `≤h−1`) first reaching
-  `≥3h` come from a prefix `≤2h` (previous prefix `∉(2h,3h)` by
-  (F), and a previous prefix exists, possibly `0`) by a step
-  `≤h−1`, landing in `(2h,3h−1]` — but `≥3h` by choice of the
-  prefix — contradiction; so `sum(X')≤2h`, and the
-  sub-subset summing to `2h` gives equality.
-  Gap argument on `X'` (`p*=p−1≥1` since `sum(X')=2h>0`; entries
-  `≤h−1`, so its gap bound is `G'≤h−p*`): no subset sum of `X`
-  (hence none of `X'`) lies in `(2p−2,2h−4−2p)`, by (G2′) with
-  `a=p`, `e=0`. The greatest subset sum of `X'` that is `≤2p−2`
-  (exists: `0`) and the smallest that is `>2p−2` (exists: `2h`)
-  are consecutive subset sums of `X'` differing by `≥2h−6−4p*`;
-  if `3p*<h−6` this exceeds `G'≤h−p*`, contradiction. Else `h≤3p*+6` and
-  `T_{p*}≤2h≤6p*+12` give `p*≤12` (at `p*=13`, `T=91>90`) and
-  `h≤42`. So `h≥43` is impossible. ∎
+First, `σ=sum(X)≤2h`. If not, take consecutive subset sums
+`u≤2h<v` bracketing `2h` (the subset sums include both `0` and `σ`).
+By (F), `v≥3h−e`, so their
+gap is at least `h−e`. The gap bound gives `h−e≤h−p+1`,
+hence `p≤e+1≤1`. At most one entry, itself at most `h`,
+cannot sum above `2h`, a contradiction.
+
+Now `p=0` is impossible by (2′) at `z=0`
+(`1≤|Y(0)|≤max(0,−h+e+3)=0`). For `p≥1`,
+`σ≥T_p≥2p−1>2p−2`. By (G2′) no subset sum lies in
+`(2p−2,2h−2e−4−2p)` (elements of this interval are
+`<2h−2e−4−2p≤2h`, since `−2e−4−2p≤−2p<0` for `p≥1`, so (G2′)
+applies), and `σ` itself is `≥2h−2e−4−2p`. If `3p<h−2e−3` then
+the interval is nonempty (gap bound `2h−2e−2−4p>2p+2e+4>0` in
+this branch). Explicitly: let `u` be the greatest subset sum
+`≤2p−2` (exists: `0`) and `v` the smallest subset sum `>2p−2`
+(exists: `σ`); `u,v` are consecutive subset sums and
+`v≥2h−2e−4−2p`, so they differ by
+`≥2h−2e−2−4p>h−p+1≥G`, contradiction. Else `h≤3p+3` and
+`T_p≤2h≤6p+6` give `p≤12`, `h≤39`. So `h≥40` is impossible
+here. ∎
 
 ## 7. Assembly
 
 `e>0`: Claim B gives `12h≥5q−27`. `e≤0`: Claim A gives
 `e∈{−2,−1,0}`; violating Claim C needs `h≥46/51/56` (§1), excluded
-by §§4–6 (`w≥2⇒h≤22`; `w=1`, `h≥36` impossible; `w=0`, `h≥43`
-impossible). Hence `12h≥5q−27` for `q≥23`, and
+by §§4–6 (`w≥2⇒h≤22`; `w=1`, `h≥36` impossible; `w=0⇒h≤39`). Hence `12h≥5q−27` for `q≥23`, and
 `h/|H|≥(5q−27)/(12(q+1))`, so `liminf h/|H|≥5/12`. Margins are
-wide (tightest: `w=0` exclusion from `h≥43` against violation from
-`h≥46`). No finite check, search, or computer assistance is used in
+wide (tightest: `w=0` exclusion from `h≥40` against violation from
+`h≥46`). No finite check or search is needed in
 §§1–6; the arithmetic above is hand-checkable. The finite boundary
 checks in [`boundary-exclusion.md`](boundary-exclusion.md) settle
 only the strictly stronger full-exclusion statement and are **not**

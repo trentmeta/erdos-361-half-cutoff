@@ -34,7 +34,7 @@ finite evidence suggests it is only method-optimal (see verification index).
 | Statement | Label |
 |---|---|
 | Dichotomy (Claim B) `q≥23`: `e=5h−2q≤0` or `12h≥5q−27` | **PROVEN** modulo cited Lev/Freiman–Low–Pitman ([proof/claim-b-supplement.md](proof/claim-b-supplement.md); summary [proof/dichotomy-5-12.md](proof/dichotomy-5-12.md), not standalone) |
-| `w≥2, e>0 ⇒ 12h≥5q−9`; `w≤1, e>0 ⇒ 12h≥5q−27` | **PROVEN** (same basis; `w≤1` uses no restricted-sum citation) |
+| For `q≥23` and `e>0`: `w≥2 ⇒ 12h≥5q−9`; `w≤1 ⇒ 12h≥5q−27` | **PROVEN** (same basis; `w≤1` uses no restricted-sum citation) |
 | Unconditional `12h≥5q−27`, `q≥23`, `liminf h/|H|≥5/12` (Claim C) | **PROVEN** modulo Claim B (Lev/FLP) + Claim A; boundary step analytic, finite boundary checks unnecessary ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalised |
 | Joint input `ν≥0` in `w≥2` (both jump cases) | **PROVEN** |
 | Excess inequality route to joint input | **REFUTED** abstractly; not used |
@@ -96,7 +96,7 @@ searches run, no equivalent found), not closed — Beyer de Ryke
 full text, Henriksson primary, authenticated GitHub code search,
 direct Zenodo/GitLab API (403/blocked), OEIS values/clones, and
 non-English/paywalled sources remain unchecked; originality
-**UNRESOLVED**. External review: **UNRESOLVED**.
+**UNRESOLVED**. A read-only AI audit reproduced the Claim A Lean build and all finite boundary checker runs. Independent human review remains **UNRESOLVED**.
 
 ## AI assistance
 

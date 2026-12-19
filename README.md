@@ -2,7 +2,7 @@
 
 > **Status:** explicit finite omission bound **PROVEN** for `q ≥ 23`
 > (corrected proof, not peer-reviewed) and **FORMALLY VERIFIED** in Lean
-> (Claim A only). Unconditional `12h ≥ 5q−27` (`5/12`) **PROVEN**
+> (Claim A only). Unconditional `12h ≥ 5q−27` (limiting fraction at least `5/12`) **PROVEN**
 > modulo cited Lev/Freiman–Low–Pitman (Claim B) together with Claim A;
 > the boundary step is analytic and needs no finite check
 > ([proof/claim-c-direct.md](proof/claim-c-direct.md)). Claims B/C are
@@ -81,7 +81,8 @@ researchers cited.
   threshold 32 as the open part. Verified live 2026-12-18 (abstract, HTML
   §15, PDF p. 56). No explicit omission bound is stated there.
 - **Noga Alon (1987)** — classical refereed asymptotic result
-  `(1/3+o(1))m` for this case; no explicit threshold or omission fraction.
+  `(1/3+o(1))m` for this case, with an explicit finite cardinality bound in Cor. 2.6;
+  no numerical threshold for the exact formula or structural omission fraction.
 - **Matijasevick** (arXiv:2611.17205) and other researchers — asymptotic and
   inverse results providing essential context.
 - **Lev; Freiman, Low and Pitman** — classical restricted-sumset theorems

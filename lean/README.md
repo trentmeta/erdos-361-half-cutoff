@@ -49,7 +49,7 @@ label table.
 
 Main theorem `omission_bound` in `Assembly.lean`: for
 `qOf m = (m+2)/3 = ceil(m/3) ≥ 23`, nodup `A ⊆ [1,m]`, `Safe m A`
-(no nodup sublist sums to `2m`), `|A| ≥ qOf m + 2`, writing
+(no duplicate-free list of elements of `A` sums to `2m`), `|A| ≥ qOf m + 2`, writing
 `h = |H ∖ A|` for `H = [floor(2m/3), m]`:
 
 ```
@@ -72,5 +72,5 @@ LEAN_PATH=. lean W.lean -o W.olean
 LEAN_PATH=. lean Assembly.lean
 ```
 
-Expected: exit 0 and four `#print axioms` lines listing only the
-standard axioms above.
+Expected: exit 0 and axiom reports for multiple lemmas. The report for
+`Erdos361Assembly.omission_bound` lists exactly the standard axioms above.
