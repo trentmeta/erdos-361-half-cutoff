@@ -6,6 +6,24 @@ COMPUTATIONALLY VERIFIED / CONJECTURED / UNRESOLVED / REFUTED**. Heuristic
 search results prove nothing and are labelled as such. No report claims
 novelty, priority, first, or strongest known result.
 
+> **What is and is not in this repository.** The audit/swarm reports
+> indexed below are **not** themselves in this repository; this file
+> is a historical index of them (provenance, verdicts as recorded at
+> the time, and pointers to checker code that is in the repository).
+> Statements whose only support is an index entry below — historical
+> finite evidence (e.g. the `m=109`/`m=90` filter statements, the
+> 32–218 computation table, the `q≥15` computer-assisted extension
+> details) and agent-number provenance in the proof files — should
+> be read as that historical record, not as independently
+> repo-verifiable here. No load-bearing step of Claims A, B, C, or
+> full boundary exclusion depends on an indexed report: Claim A is
+> in `../proof/corrected-proof.md` (+ Lean, `../lean/README.md`),
+> Claim B in `../proof/claim-b-supplement.md`, Claim C in
+> `../proof/claim-c-direct.md`, and full boundary exclusion —
+> including both analytic reductions and the necessity of every
+> checker stage — in `../proof/boundary-exclusion.md` §§0–2, with
+> checker code and expected outputs in this directory.
+
 ## Corrected proof and final audit
 
 - `../proof/corrected-proof.md` — self-contained analytic proof,
@@ -88,8 +106,30 @@ novelty, priority, first, or strongest known result.
   `checkers/check_excess.py`. Its assembly via `F>0` in large-slack
   regime was **REFUTED as stated** by final referee and replaced by
   `ν≥0` in both jump cases; dichotomy `e≤0` or `12h≥5q−27`
-  **PROVEN** modulo Lev/FLP (`../proof/dichotomy-5-12.md`).
-  Unconditional constant `>2/5` **UNRESOLVED** (boundary `e∈{−2,−1,0}`).
+  **PROVEN** modulo Lev/FLP (supplement below).
+  Boundary then **UNRESOLVED**; see Claim C / full exclusion below.
+- Claim B supplement + direct Claim C (2026-12-19) — the compressed
+  dichotomy summary alone was **UNRESOLVED** as a standalone proof
+  (asserted steps absent); [`../proof/claim-b-supplement.md`](../proof/claim-b-supplement.md)
+  supplies every step (incl. jump-entry `≥h−e` correction), Claim B
+  **PROVEN** modulo Lev/FLP. [`../proof/claim-c-direct.md`](../proof/claim-c-direct.md):
+  violating boundary parameters need `h≥46/51/56`, analytic
+  exclusion from `h≥43` in all `w` regimes, so Claim C
+  `12h≥5q−27` is **PROVEN** modulo Claim B (Lev/FLP) + Claim A with
+  **no finite boundary checks**; not Lean-formalised (Lean = Claim A
+  only, [`../lean/README.md`](../lean/README.md)).
+- Full boundary exclusion (2026-12-19) — stronger statement,
+  `e∈{−2,−1,0}`, `q≥23`, all `w`: analytic reductions proved in
+  [`../proof/boundary-exclusion.md`](../proof/boundary-exclusion.md)
+  §§0–2 (`w≥2` to 18 `(m,h)` cases, `e=−2` analytic; `w≤1` to
+  `h≤24` finite remainder; filter/stage necessity proved there)
+  + exact necessary-condition filter, zero survivors:
+  **COMPUTATIONALLY VERIFIED** (computer-assisted). **Not** needed
+  for Claim C; purely analytic form **UNRESOLVED**. Checkers
+  `checkers/boundary_filter.cpp`, `checkers/boundary_verify2.cpp`,
+  `checkers/check_boundary_w01.py`; rerun commands and expected
+  outputs in [`boundary-results.md`](boundary-results.md). All three
+  rerun in full more than once; outputs/node counts matched.
 - Filter verifier (Agent 9) — Agent 3 filter logic **PROVEN**,
   target zeros **COMPUTATIONALLY VERIFIED** by independent code;
   Agent 6 `F(218)` logic **PROVEN**, `F(218)=38`
@@ -100,14 +140,23 @@ novelty, priority, first, or strongest known result.
 
 ## Not yet verified / not ready
 
-- External mathematical review of the corrected proof: **UNRESOLVED**.
-- Lean formalization of dichotomy / `q≥15` extension: **UNRESOLVED**.
-- Davis §4 step-level correspondence: **UNRESOLVED** (general credit only).
+- External mathematical review of Claims A/B/C: **UNRESOLVED**.
+- Lean formalization of Claims B/C / `q≥15` extension: **UNRESOLVED**
+  (Lean covers Claim A only).
+- Davis §4: general credit only, not cited for saturation/eq. (4)/
+  T4/jump/`ν≥0`/boundary.
 - Full 32–218 table independent reproduction: **UNRESOLVED**.
-- Unconditional constant past `2/5`: **UNRESOLVED** (blocker: boundary
-  `e∈{−2,−1,0}` exclusion or construction).
-- Prior-art gate closure (Principia/ChanTinPing primaries, authenticated
-  code search, OEIS/clones, non-English/paywalled): **UNRESOLVED**.
+- Purely analytic boundary exclusion; `4/9`; `5/12` sharpness: **UNRESOLVED**.
+- Prior-art gate closure: **UNRESOLVED** (narrowed 2026-12-19:
+  Principia/ChanTinPing/Davis primaries read in stated scope;
+  Beyer/Henriksson artefacts pinned, primaries unread; DataCite
+  title queries, OEIS quoted-phrase searches, and exact-value
+  searches run, no equivalent found; authenticated GitHub code
+  search, direct Zenodo/GitLab API (403/blocked), OEIS
+  values/clones, non-English/paywalled still unchecked). See
+  [`../prior-art.md`](../prior-art.md),
+  [`../ACKNOWLEDGMENTS.md`](../ACKNOWLEDGMENTS.md),
+  [`../STATUS.md`](../STATUS.md).
 
 AI systems assisted with all of the above; each report records its own
 inputs, code, reruns, and stop rules.
