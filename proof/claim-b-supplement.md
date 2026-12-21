@@ -14,12 +14,12 @@ CONJECTURED, UNRESOLVED, REFUTED. Nothing here is peer-reviewed.
 
 | Statement | Label |
 |---|---|
-| Claim B: `q≥23, e>0 ⇒ 12h≥5q−27` | **PROVEN** modulo the cited Lev / Freiman–Low–Pitman theorems (§8), by the proof below |
-| Branch `q≥23, w≥2, e>0 ⇒ 12h≥5q−9` | **PROVEN** modulo the same citations (§§6–8) |
-| Branch `q≥23, w≤1, e>0 ⇒ 12h≥5q−27` | **PROVEN** (§5; no restricted-sum citation used) |
-| Lev Theorem 1 / Freiman–Low–Pitman Theorem A as quoted in §8 | **PROVEN** (classical; Lev primary checked; FLP via Lev Theorem A and the original Theorem 1 linked in §8) |
-| Claim B in Lean | **UNRESOLVED** (not formalised; Lean covers Claim A, `5h>2q−3`, only) |
-| Boundary `e∈{−2,−1,0}` / unconditional bound | Not addressed here; see [`claim-c-direct.md`](claim-c-direct.md) (direct route) and [`boundary-exclusion.md`](boundary-exclusion.md) (stronger full exclusion, computer-assisted) |
+| Claim B: safe `A`, `|A|≥q+2`, `q≥23, e>0 ⇒ 12h≥5q−27` | **PROVEN** modulo the cited Lev / Freiman–Low–Pitman theorems (§8), by the proof below |
+| Branch safe `A`, `|A|≥q+2`, `q≥23, w≥2, e>0 ⇒ 12h≥5q−9` | **PROVEN** modulo the same citations (§§6–8) |
+| Branch safe `A`, `|A|≥q+2`, `q≥23, w≤1, e>0 ⇒ 12h≥5q−27` | **PROVEN** (§5; no restricted-sum citation used) |
+| Lev Theorem 1 / Freiman–Low–Pitman Theorem 1 as stated in §8 | **PROVEN** (classical; Lev primary checked; FLP cited directly from the original, Theorem 1, p. 165, primary-checked and linked in §8, `n≥3` restriction as used) |
+| Claim B in Lean | **UNRESOLVED** (not formalized; Lean covers Claim A, `5h>2q−3`, only) |
+| Boundary `e∈{−2,−1,0}` / unconditional-in-`e` bound | Claim C **PROVEN** modulo Lev/FLP + Claim A, boundary step analytic, not Lean ([`claim-c-direct.md`](claim-c-direct.md)); full exclusion **COMPUTATIONALLY VERIFIED**, separate, not needed for Claim C ([`boundary-exclusion.md`](boundary-exclusion.md)) |
 | Originality / novelty / priority / first / strongest | **UNRESOLVED**, not claimed |
 
 Attribution: respectful continuation of existing Erdős #361 research,
@@ -28,7 +28,7 @@ endorsement implied. Cinna Davis's eventual exact formula (unreviewed,
 no effective threshold; stronger eventually/asymptotically if correct)
 and restricted-sum work including Section 4 are credited prominently,
 generally. Davis §4 is **not** cited for the saturation step (§8),
-equation (4)/Lemma T4 (§4), the jump window, or `ν≥0` (§6): §8 cites
+equation (4)/Lemma T4 (§4), the jump window, `ν≥0` (§6), or the boundary step ([`claim-c-direct.md`](claim-c-direct.md)): §8 cites
 Lev and Freiman–Low–Pitman, and §§4–7 are elementary. Davis §4 is an
 exact-counting observation, not a `|2∧Y|` lower bound, so citing it
 for §8 would be a miscitation. Zhuang–Li–Cai–Yang §15 Question 3
@@ -529,9 +529,9 @@ P ≥ 2h+e+5+γ−+γ+.                                             (P)
 Classical theorems (Lev, *Restricted set addition in groups, I.
 The classical setting*, J. London Math. Soc. 62 (2000), 27–40;
 author's PDF https://math.haifa.ac.il/seva/Papers/rsa1.pdf,
-Theorem 1 and Theorem A quoting Freiman–Low–Pitman; Lev's
-statements primary-source checked (Agent 10 §5.2), Agent 17 §2
-cross-checked against Wang–Tang's Theorems E/F; FLP original:
+Theorem 1 (Lev) and Theorem A (Lev's statement of
+Freiman–Low–Pitman, cross-checked against the FLP original Theorem 1
+linked above); Lev's statements primary-source checked; FLP original:
 G. A. Freiman, L. Low, J. Pitman, *Sumsets with distinct summands
 and the Erdős-Heilbronn conjecture on sums of residues*,
 Astérisque 258 (1999), 163–172).
@@ -609,13 +609,16 @@ Constants: `−27` comes solely from `w=1,p≥4,σ≤2h` AM–GM
 No sharpness claim for `−27` or `−9` is made or implied
 (**UNRESOLVED**).
 
-Not claimed here: the unconditional bound (see
-[`claim-c-direct.md`](claim-c-direct.md)), full boundary exclusion
+Not claimed here: the unconditional-in-`e` bound and its sharpening
+`12h≥5q−12` (see [`claim-c-direct.md`](claim-c-direct.md),
+[`sharper-finite-bound.md`](sharper-finite-bound.md); both still
+conditional on safe `A`, `|A|≥q+2`), full boundary exclusion
 (see [`boundary-exclusion.md`](boundary-exclusion.md)), Lean
-formalisation of Claim B, `4/9`, sharpness, originality. Safe
-wording: "Claim B dichotomy branch `e>0 ⇒ 12h≥5q−27`
-(`w≥2 ⇒ 12h≥5q−9`) for `q≥23`: PROVEN modulo the cited classical
-theorems of Lev and Freiman–Low–Pitman; not Lean-formalised;
+formalization of Claims B/C or the sharper bound, `4/9`, sharpness,
+originality (UNRESOLVED). Safe wording: "Claim B dichotomy branch
+`e>0 ⇒ 12h≥5q−27` (`w≥2 ⇒ 12h≥5q−9`) for safe `A`, `|A|≥q+2`,
+`q≥23`: PROVEN modulo the cited classical
+theorems of Lev and Freiman–Low–Pitman; not Lean-formalized;
 originality UNRESOLVED." Not safe: "Lean-verified 5/12", unqualified
-"analytic 5/12" for the unconditional statement, "first/new/
+"analytic 5/12" for the unconditional-in-`e` statement, "first/new/
 strongest known".

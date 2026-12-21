@@ -1,4 +1,4 @@
-# Claim C, direct route — unconditional `12h ≥ 5q−27` without finite checks
+# Claim C, direct route — unconditional-in-`e` `12h ≥ 5q−27` without finite checks (still conditional on safe `A`, `|A|≥q+2`, `q≥23`; `A=H` is safe with `h=0`)
 
 Labels (only): PROVEN, FORMALLY VERIFIED, COMPUTATIONALLY VERIFIED,
 CONJECTURED, UNRESOLVED, REFUTED. Nothing here is peer-reviewed.
@@ -34,7 +34,7 @@ along hypothetical examples. Classification: **PROVEN modulo
 Claim B and its cited classical restricted-sum theorems
 (Lev / Freiman–Low–Pitman), together with Claim A**; the boundary
 step below is analytic and needs **no computation or finite search for validity**. It is **not** FORMALLY VERIFIED: Lean covers
-Claim A (`5h>2q−3`) only; Claims B and C are not Lean-formalised
+Claim A (`5h>2q−3`) only; Claims B and C are not Lean-formalized
 (see [`../lean/README.md`](../lean/README.md)). "Analytic" is
 justified only with the modulo-Claim-B qualifier; unqualified
 "analytic 5/12" is not used. The strictly stronger full boundary
@@ -237,14 +237,20 @@ checks in [`boundary-exclusion.md`](boundary-exclusion.md) settle
 only the strictly stronger full-exclusion statement and are **not**
 load-bearing for Claim C.
 
-Safe wording: "Explicit `12h≥5q−27` for `q≥23`, hence
+Safe wording: "Explicit `12h≥5q−27` for `q≥23` (finite constant
+sharpened to `12h≥5q−12` in
+[`sharper-finite-bound.md`](sharper-finite-bound.md), same qualifiers;
+both conditional on safe `A`, `|A|≥q+2`; `A=H` is safe with `h=0`),
+hence
 `liminf h/|H|≥5/12`, proven modulo Claim B and its cited classical
 restricted-sum theorems (Lev/Freiman–Low–Pitman) together with
 Claim A; the boundary step is analytic and needs no finite check;
 full boundary exclusion is computer-assisted (COMPUTATIONALLY
-VERIFIED); not Lean-formalised; originality UNRESOLVED; not
+VERIFIED); not Lean-formalized; originality UNRESOLVED; not
 peer-reviewed." Not justified: "analytic 5/12" without the
 modulo-Claim-B qualifier; "Lean-verified 5/12"; "boundary excluded
 analytically"; "first / new / strongest known"; any claim that the
 finite checks were unnecessary for full exclusion (they were
-unnecessary only for Claim C).
+unnecessary only for Claim C and for the sharper `12h≥5q−12`
+bound); "unconditional" without "conditional on safe `A`,
+`|A|≥q+2`, `q≥23`".

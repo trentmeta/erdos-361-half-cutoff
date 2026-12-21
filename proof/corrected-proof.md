@@ -1,8 +1,20 @@
-<!-- Provenance: verbatim copy of audit agent7-referee/CORRECTED_PROOF.md.
+<!-- Provenance: based on audit agent7-referee/CORRECTED_PROOF.md
+     (source SHA-256 below, before this header), with presentation
+     repairs only: the Claim A rounding equivalence made explicit in
+     the notation paragraph, and the w=1, p=3, h=5, x=6 split in §6.
+     Constants, thresholds, and conclusions unchanged.
      Source SHA-256 (before this header):
      823600bd5b2ff2f5ba7488b7f538b6fdafbb57967412b8555ee25f8c42131ba6
-     Status: PROVEN analytic q>=23; q>=15 computer-assisted separately.
-     Not peer-reviewed. No novelty/priority claim. See ../STATUS.md. -->
+     Status: Claim A PROVEN analytic q>=23 and FORMALLY VERIFIED in
+     Lean (../lean/README.md); q>=15 computer-assisted extension separately
+     COMPUTATIONALLY VERIFIED (§8). Claims B/C and the sharper 12h>=5q-12 are
+     PROVEN modulo Lev/FLP and are not in this file or in Lean; full boundary
+     exclusion is separately COMPUTATIONALLY VERIFIED. Not peer-reviewed.
+     Originality UNRESOLVED; no novelty/priority/first/strongest claim.
+     Credit: Cinna Davis prominent, §4 general only (not cited for any step
+     here); Zhuang–Li–Cai–Yang §15 Question 3; Alon (1987); Matijasevick;
+     Lev; Freiman–Low–Pitman — see ../ACKNOWLEDGMENTS.md. AI systems assisted
+     with proof auditing, computation, and drafting. See ../STATUS.md. -->
 
 # Corrected proof — Erdős #361 interval omission bound (Agent 7 referee)
 
@@ -14,7 +26,7 @@ and `|A| ≥ q+2`, then `h = |H \ A|` satisfies
 
 `5h > 2q − 3`, equivalently `h ≥ ceil((2q−2)/5)`.
 
-In particular the originally frozen claim with `q ≥ 37` is **PROVEN**.
+In particular the bound holds for `q ≥ 37`.
 The proof below is the draft's architecture with every repair made explicit,
 including the `r=2, z=0` derivation edge in equation (2) found by Agent 3,
 which neither Agent 2's nor Agent 6's corrected proof closed explicitly
@@ -315,8 +327,8 @@ Write excesses `e_i = x_i − i ≥ 0`. They are nondecreasing
 
 Thus `w = 0` is impossible for `h ≥ 8`. Combined with §6 (`h ≥ 5`
 suffices there) and `h ≥ ceil((q−1)/3) ≥ 8` for `q ≥ 23`, all cases contradict
-`5h ≤ 2q−3`. Hence `5h > 2q−3` for `q ≥ 23`, and in particular for the
-frozen `q ≥ 37`. ∎ **PROVEN (analytic).**
+`5h ≤ 2q−3`. Hence `5h > 2q−3` for `q ≥ 23`, and in particular for
+`q ≥ 37`. ∎ **PROVEN (analytic).**
 
 Remark on thresholds. The draft's own arithmetic (without Agent 6's
 improvements) already closes at `q ≥ 30` when integer `h` is used
@@ -346,17 +358,12 @@ Exhaustive enumeration of all `X` satisfying these conditions finds
 **no survivors** for any of the nine pairs. Since the conditions are
 necessary, `w = 0` is impossible there, completing `q ≥ 15`.
 
-Reproducibility: `agent6-improvement/finite_check.py` (stdlib only) and
-the referee's independent reimplementation in
-`agent7-referee/verify_referee.py` (enumerating all subsets of `[1,h]`
-without Agent 6's cap prefilter) both return empty survivor lists for
-all nine pairs; outputs in `agent7-referee/rerun_agent6_finite.txt` and
-`agent7-referee/verify_referee.txt`. Boundary contrast: at `q=14, h=5`,
+Checker code and outputs for this extension are not in this
+repository; the extension is **COMPUTATIONALLY VERIFIED** as reported,
+pending in-repo archiving. Boundary contrast: at `q=14, h=5`,
 `X = {1,2,3,4}` survives these necessary conditions, so this method
 cannot go below `q=15` without more structure. That is a statement about
-the method, not a counterexample: the bound at `q=14` (i.e.
-`m ∈ {40,41,42}`) is in fact COMPUTATIONALLY VERIFIED by Agent 1's exact
-finite search (see REPORT.md), as is every `5 ≤ q ≤ 21`; combined with
-the above, the bound holds for all `q ≥ 5` (analytic `q ≥ 23`,
-computer-assisted `15 ≤ q ≤ 22`, exact finite search `5 ≤ q ≤ 14` —
-with overlap), and is REFUTED at `q=4` (`m=11,12`; see REPORT.md).
+the method, not a counterexample. Combined with the exact finite search
+`5 ≤ q ≤ 14` (README/STATUS label tables), the bound holds for all
+`q ≥ 5`: analytic `q ≥ 23`, computer-assisted `15 ≤ q ≤ 22`, exact
+finite search `5 ≤ q ≤ 14`, and REFUTED at `q=4`.

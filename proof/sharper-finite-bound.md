@@ -1,12 +1,18 @@
 # A sharper finite omission bound for the even half-cutoff case
 
-In the setup of Claim C, the existing finite bound
-$12h\ge 5q-27$ can be strengthened to **$12h\ge 5q-12$** for the same
-$q\ge23$. The argument is analytic relative to the existing lemmas and
-inherits the Lev/Freiman–Low–Pitman dependence of the $w\ge2,\ e>0$
-branch. No finite search is needed. This is not Lean-formalized, does not
-change the limiting fraction $5/12$, and does not settle Erdős #361.
-No sharpness, priority, or novelty claim is made.
+In the setup of Claim C (safe $A$, $|A|\ge q+2$, $q\ge23$; premise
+sharp, $A=H$ safe with $h=0$), the finite bound $12h\ge5q-27$ is
+sharpened to **$12h\ge5q-12$**: **PROVEN** modulo
+Lev/Freiman–Low–Pitman (Claim B) together with Claim A, boundary step
+analytic, no finite search. Not Lean-formalized, not peer-reviewed,
+does not change the limiting fraction $5/12$, does not settle
+Erdős #361. Originality **UNRESOLVED**; no sharpness, priority,
+novelty, first, or strongest claim is made. See
+[STATUS.md](../STATUS.md) and [prior-art.md](../prior-art.md). Credit:
+Cinna Davis prominent, §4 general only (not cited for saturation,
+equation (4)/Lemma T4, jump window, $\nu\ge0$, or boundary step);
+Zhuang–Li–Cai–Yang §15 Question 3; Alon (1987); Matijasevick; Lev;
+Freiman–Low–Pitman — see [Acknowledgments](../ACKNOWLEDGMENTS.md).
 
 ## Setup and inputs
 
@@ -19,9 +25,10 @@ Let $X=A\cap[1,q]$, $P=X\cap[1,h]$, $p=|P|$, $w=|X|-p$,
 $\sigma=\sum_{x\in P}x$, and $T=p(p+1)/2$. We use
 [Claim A](corrected-proof.md) to get $e\ge-2$;
 [equation (1), G2, the gap bound and the two crossings](claim-b-supplement.md)
-for $e>0,D>0$; and the analytic reductions in
-[the boundary proof](boundary-exclusion.md) and
-[the direct proof](claim-c-direct.md) for $e\in\{-2,-1,0\}$.
+for $e>0,D>0$; and the analytic reductions (not the finite stages) in
+[the boundary proof](boundary-exclusion.md) and [the direct
+proof](claim-c-direct.md) for $e\in\{-2,-1,0\}$; no computation from
+boundary-exclusion.md is invoked.
 Here and below, subset sums include the empty sum $0$.
 We need to show $D\le12$; $D\le0$ is immediate.
 
@@ -84,7 +91,7 @@ the computations reported in that proof are not invoked.
 
 - **$w\ge2$.** Keep $L=\max(0,3+2e+r)$ in direct proof §4.
   Its inequality $h\ge q-h+2T_g-2g-2j-4-L$, where $T_g=g(g+1)/2$,
-  yields $h\le e+8+4j+2L$. Here $j=0$ for $e<0$ and $j\le1$
+  yields $h\le e+8+4j+2L$ (the term $-2g(g-1)\le0$ is dropped). Here $j=0$ for $e<0$ and $j\le1$
   for $e=0$. This gives $h\le8,13,22$, respectively. In all
   three cases $D=(h-5e)/2\le12$.
 - **$w=1$.** The analytic reduction in boundary proof §2 yields
@@ -96,10 +103,12 @@ the computations reported in that proof are not invoked.
   $q-2h-2e=D$ makes it at most $\max(0,6+2p-D-r)$.
   If $D\ge13$, this is at most one, and the above-window loss
   $L$ is at most three. The T4 inequality then gives
-  $h\le2e+9+4p-2T+4\le13$, since $4p-2T=3p-p^2\le2$.
+  $h\le2e+9+4p-2T+4\le13$ (using $e\le-1$), since $4p-2T=3p-p^2\le2$.
   On the other hand $D\ge13$ implies $h\ge26+5e\ge16$.
 - **$w=0$.** Boundary proof §2 gives $\sigma\le2h$,
-  $h\le3p+2e+3$, $1\le p\le7$, and $T\le4p+3+2e$.
+  $h\le3p+2e+3$, and $1\le p\le7$; its excess-gap argument (stated
+  there for $p\ge8$, but using only $p\ge1$, $\sigma>2p-2$,
+  $\sigma\le2h$) also gives $T\le4p+3+2e$ for every $p\ge1$.
   We have $h\equiv e\pmod2$. For $e=0$, $h\le24$.
   For $e=-2$, $p\le6$ since $T=28>27$ at $p=7$.
   Thus $h\le17$ and $D\ge13$ forces $h=16,p=6$.
@@ -114,8 +123,12 @@ the computations reported in that proof are not invoked.
 
 All branches give $D\le12$, as claimed. In integer terms this is
 $h\ge\lceil(5q-12)/12\rceil$, one or two more omissions than
-$\lceil(5q-27)/12\rceil$. The threshold and asymptotic fraction are
-unchanged. This note does not claim analytic exclusion of every
+$\lceil(5q-27)/12\rceil$ (never equal). Against Claim A's integer
+minimum $\lceil(2q-2)/5\rceil$ it is higher at 61 of $q=23..123$,
+equal at 39, and lower at $q=24$ (9 against 10); it sharpens the
+$5q-27$ bound, and an equal integer minimum is not an improvement.
+The combined bound is the maximum of the two. The threshold and
+asymptotic fraction are unchanged. This note does not claim analytic exclusion of every
 boundary case.
 
 Project direction: Trent (trentmeta). Proof development and checking

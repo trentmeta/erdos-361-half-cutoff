@@ -7,7 +7,7 @@ by itself justify the label. Together: **PROVEN** for `q ≥ 23`
 modulo the cited classical theorems of Lev and Freiman–Low–Pitman
 (§5; supplement §8). Not peer-reviewed. No novelty, priority,
 first, or strongest-known claim is made; originality is **UNRESOLVED**
-(see `../prior-art.md`). AI systems assisted with proof search, auditing,
+(see [`../prior-art.md`](../prior-art.md)). AI systems assisted with proof search, auditing,
 and drafting.
 
 Attribution: this is a respectful continuation of existing Erdős #361
@@ -18,8 +18,13 @@ Question 3 p. 56, Alon (1987), and Matijasevick are credited for the
 asymptotic/exact-formula context. The restricted-sumset theorems in §5
 are Lev / Freiman–Low–Pitman, not Davis §4 (different statement; see
 [`../verification/README.md`](../verification/README.md) and
-[`../ACKNOWLEDGMENTS.md`](../ACKNOWLEDGMENTS.md)). No collaboration
-or endorsement is implied.
+[`../ACKNOWLEDGMENTS.md`](../ACKNOWLEDGMENTS.md)). Cinna Davis's
+eventual exact formula and restricted-sum work, including Section 4,
+are credited prominently and generally; step-level correspondence is
+UNRESOLVED and Davis §4 is not cited for the saturation step, equation
+(4)/Lemma T4, the jump window, `ν≥0`, or the boundary step. Lev and
+Freiman–Low–Pitman are credited for the restricted-sumset theorems.
+No collaboration or endorsement is implied.
 
 ## Theorem (dichotomy)
 
@@ -33,16 +38,18 @@ Let `A ⊆ {1,…,m}` have no subset summing to `2m`, `|A| ≥ q+2`, and
 
 In particular no `h` lies strictly between the `2/5` boundary regime
 and `5q/12 − 27/12` for large `q`. This file alone does not prove an
-unconditional constant above `2/5`: the boundary cases
+unconditional-in-`e` constant above `2/5`: the boundary cases
 `e ∈ {−2,−1,0}` are handled in
-[`claim-c-direct.md`](claim-c-direct.md), which shows analytically
-that no boundary parameters violate `12h ≥ 5q−27` (finite boundary
-checks are unnecessary for that conclusion), giving unconditional
-`12h ≥ 5q−27` **PROVEN** modulo Lev/FLP (via Claim B) and Claim A.
+[`claim-c-direct.md`](claim-c-direct.md), which shows, by an analytic
+boundary step, that no boundary parameters violate `12h ≥ 5q−27`
+(finite boundary checks are unnecessary for that conclusion), giving
+unconditional-in-`e` `12h ≥ 5q−27` **PROVEN** modulo Lev/FLP (via
+Claim B) and Claim A, still conditional on safe `A`, `|A|≥q+2`,
+`q≥23` (`A=H` is safe with `h=0`).
 The strictly stronger full exclusion of `e ∈ {−2,−1,0}` is
 **COMPUTATIONALLY VERIFIED** in
 [`boundary-exclusion.md`](boundary-exclusion.md) and is not needed
-for the unconditional bound. The full all-even conjecture remains
+for the unconditional-in-`e` bound. The full all-even conjecture remains
 **UNRESOLVED**.
 
 Refinements proved below: `w ≥ 2, e > 0 ⇒ 12h ≥ 5q−9`;
@@ -140,8 +147,9 @@ Now `B ⊆ [q−h+1, 2h]` nonempty, `Y ⊆ E`, `Y ⊆ [2q−2h, 4h+2]`,
 `extra ≥ |2∧Y|−(2k−3)`. Normalize `Y' = Y−y_1`, diameter `ℓ`,
 `gcd(Y')=1`, `k≥3`. Classical theorems (Lev, *Restricted set
 addition in groups, I*, J. London Math. Soc. 62 (2000), 27–40,
-Theorem 1 and Theorem A quoting Freiman–Low–Pitman, Astérisque
-258 (1999), 163–172; supplement §8 gives the exact `n` ranges):
+Theorem 1; Freiman–Low–Pitman, Astérisque 258 (1999), 163–172,
+Theorem 1, primary-checked; supplement §8 gives exact statements and
+`n` ranges):
 
 - `ℓ ≥ 2k−2 ⇒ |2∧Y| ≥ 5k/2−5`;
 - `ℓ ≤ 2k−5 ⇒ |2∧Y| ≥ ℓ+k−2`;
@@ -160,13 +168,20 @@ regime, each branch yields `ν+extra ≥ e−3+r−slack` with margin
 
 `e>0` gives `12h ≥ 5q−9` (`w≥2`) or `12h ≥ 5q−27` (`w≤1`);
 `e≤0` is the boundary alternative. Dichotomy: **PROVEN** modulo
-§5 citations, by the supplement. Unconditional `12h≥5q−27`:
-**PROVEN** modulo Lev/FLP + Claim A, boundary step analytic, no
-finite check ([`claim-c-direct.md`](claim-c-direct.md)); not
-Lean-formalised. Full boundary exclusion: **COMPUTATIONALLY
+§5 citations, by the supplement. Unconditional-in-`e` `12h≥5q−27`
+(still conditional on safe `A`, `|A|≥q+2`, `q≥23`; `A=H` is safe with
+`h=0`): **PROVEN** modulo Lev/FLP + Claim A, boundary step analytic,
+no finite check ([`claim-c-direct.md`](claim-c-direct.md)); not
+Lean-formalized. The finite constant is sharpened to `12h≥5q−12`
+(`q≥23`, same Lev/FLP dependence, no finite search,
+not Lean-formalized) in
+[`sharper-finite-bound.md`](sharper-finite-bound.md). Full boundary
+exclusion: **COMPUTATIONALLY
 VERIFIED** ([`boundary-exclusion.md`](boundary-exclusion.md)),
 purely analytic form **UNRESOLVED**. `4/9`, Lean formalization of
-Claims B/C, originality, and the full conjecture: **UNRESOLVED**.
-Finite filter evidence (`m=109`: `h≥16` or no example; `m=90`:
-`h≥15` or none) is **COMPUTATIONALLY VERIFIED** in finite scope
-only and proves no general statement.
+Claims B/C and of the sharper bound, originality, and the full
+conjecture: **UNRESOLVED**.
+Finite filter evidence (`m=109`: `h≥15` or no example, matching the
+general bound at `q=37`; `m=90`: `h≥15` or none) is
+**COMPUTATIONALLY VERIFIED** in finite scope only and proves no
+general statement.

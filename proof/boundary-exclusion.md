@@ -2,22 +2,25 @@
 
 Status labels are exact. AI assistance is disclosed; this is not
 peer-reviewed. No novelty, priority, first, or strongest-known claim is
-made; originality is **UNRESOLVED** (see `../prior-art.md`). This work is
+made; originality is **UNRESOLVED** (see [`../prior-art.md`](../prior-art.md)). This work is
 a respectful continuation of existing research: Cinna Davis's eventual
 exact formula is credited prominently (unreviewed, no effective
 threshold; if correct, stronger eventually/asymptotically than anything
 here); Zhuang–Li–Cai–Yang §15 Question 3 p. 56, Alon (1987), and
-Matijasevick are credited in `../ACKNOWLEDGMENTS.md`. Restricted-sumset
+Matijasevick are credited in [`../ACKNOWLEDGMENTS.md`](../ACKNOWLEDGMENTS.md). Restricted-sumset
 steps cite Lev / Freiman–Low–Pitman, not Davis §4. Davis §4 is not
 cited for anything in this file.
 
 ## Theorem (full boundary exclusion; not needed for Claim C)
 
 This file proves a strictly stronger statement than Claim C. Claim C
-(unconditional `12h≥5q−27`) already follows without any finite check
-via [`claim-c-direct.md`](claim-c-direct.md); the finite stages below
-are load-bearing only for full exclusion here. Nothing in this file
-is needed for Claim C.
+(unconditional-in-`e` `12h≥5q−27`, still conditional on safe `A`,
+`|A|≥q+2`, `q≥23`; `A=H` is safe with `h=0`) already follows without
+any finite check via [`claim-c-direct.md`](claim-c-direct.md), and the
+finite constant is sharpened to `12h≥5q−12` under the same qualifiers
+in [`sharper-finite-bound.md`](sharper-finite-bound.md); the finite
+stages below are load-bearing only for full exclusion here. Nothing in
+this file is needed for Claim C or for the sharper bound.
 
 Notation as in [`corrected-proof.md`](corrected-proof.md) and
 [`dichotomy-5-12.md`](dichotomy-5-12.md):
@@ -25,14 +28,13 @@ Notation as in [`corrected-proof.md`](corrected-proof.md) and
 subset sums to `2m`), `|A| ≥ q+2`, `h = |H∖A|`, `e = 5h−2q`, and `w`
 the number of entries of `X = A∩[1,q]` exceeding `h`. Then
 
-```
-12h ≥ 5q − 27        (and 12h ≥ 5q − 9 if w ≥ 2),
-```
-
-in fact `e≥1` always (full exclusion, §1–2). Classification of full
-exclusion: **COMPUTATIONALLY VERIFIED** (analytic reductions in
+in fact `e≥1` always (full exclusion, §1–2), which implies
+`12h ≥ 5q − 27` (and `12h ≥ 5q − 9` if `w ≥ 2`). Classification of
+full exclusion only: **COMPUTATIONALLY VERIFIED** (analytic reductions in
 §§0–2 below plus exact finite stages; computer-assisted). It is
-**not** a purely analytic proof and **not** Lean-formalized; only
+**not** a purely analytic proof and **not** Lean-formalized.
+Claim C itself is PROVEN modulo Lev/FLP + Claim A with analytic
+boundary step and needs none of the finite stages below; only
 the `5h > 2q−3` bound (Claim A) is **FORMALLY VERIFIED**
 ([`../lean/README.md`](../lean/README.md)); Claims B and C are not
 in Lean. Checker code and expected outputs:
@@ -49,7 +51,9 @@ The full all-even conjecture and originality remain **UNRESOLVED**.
 `e ∈ {−2,−1,0}` for every `w` (`w ≥ 2` and `w ≤ 1` exhaust the
 nonnegative integer `w`). Hence `e ≥ 1` always. This is stronger
 than Claim C needs: [`claim-c-direct.md`](claim-c-direct.md) obtains
-the unconditional bound analytically (modulo Claim B + Claim A)
+the unconditional-in-`e` bound by an analytic boundary step
+(modulo Claim B + Claim A; still conditional on safe `A`, `|A|≥q+2`,
+`q≥23`)
 without excluding small-`h` boundary parameters, which already
 satisfy `12h≥5q−27`.
 
@@ -236,7 +240,9 @@ Therefore `h≥q−h−4+ν−above`, i.e.
 - **`e=−2`** (`h` even, `h≥10`): `above≤max(0,3(s−2h)+r−1)≤1`
   since `s≤2h`, `r≤2`. Then (*) gives
   `(h+2)/2≤5−ν≤5`, so `h≤8`, contradiction.
-  **PROVEN** impossible, analytic, no computation.
+  **PROVEN** impossible, analytic, no computation. (This subcase only;
+  full exclusion remains COMPUTATIONALLY VERIFIED, purely analytic form
+  UNRESOLVED.)
 - **`e=−1`** (`h` odd, `h≥9`, `q=(5h+1)/2`):
   `above≤max(0,3(s−2h)+r+1)`. If `s≤2h−1`, `above=0` and (*)
   gives `(h+1)/2≤4−ν≤4`, `h≤7`, contradiction. So `s=2h`,
@@ -258,7 +264,7 @@ The analytic argument alone leaves exactly 18 `(m,h)` pairs
 (104,14),(103,14),(119,16),(118,16),(133,18)`. It does not
 exclude them; the filter lemma does, computationally.
 
-**Finite stage.** `verification/checkers/boundary_filter.cpp`
+**Finite stage.** `../verification/checkers/boundary_filter.cpp`
 enumerates every `|C|=h+1` subset of candidates
 `[1,c−1]∖[2h+1,2q−2h−1]` (singletons already excluded by
 condition (i)) by choose-next combination DFS with the four
@@ -266,7 +272,7 @@ monotone conditions as pruning tests, subset sums in exact
 bitmask arithmetic. Result: **zero survivors in all 18 cases**,
 28,842,144 DFS nodes total, largest case `(133,18)`:
 11,923,559 nodes, no cap approached.
-`verification/checkers/boundary_verify2.cpp` is an independent
+`../verification/checkers/boundary_verify2.cpp` is an independent
 second implementation (include/exclude recursion over descending
 candidates, `std::bitset` state, different traversal and state
 code) and recomputes **zero survivors in all 18 cases**
@@ -354,7 +360,7 @@ So `w=1` boundary needs only `h≤22`, `p≤5`, `x+σ≤2h`.
 `e∈{−2,−1,0}`, `h≤24`, `q=(5h−e)/2` integral, `q≥23`
 (24 pairs: `e=−2`, `h` even, `10≤h≤24`; `e=−1`, `h` odd,
 `9≤h≤23`; `e=0`, `h` even, `10≤h≤24`).
-`verification/checkers/check_boundary_w01.py` enumerates exactly
+`../verification/checkers/check_boundary_w01.py` enumerates exactly
 the remainders above — `w=0`: `P⊆[1,h]`, `p≤7`, `σ≤2h`;
 `w=1` (`h≤22`): `P⊆[1,h]`, `p≤5`, `x∈(h,2h]`, `x+σ≤2h` —
 under three necessary-condition stages:
@@ -401,6 +407,7 @@ small `h`, so the filter stage is load-bearing.
 ## 3. What remains open
 
 Purely analytic full boundary exclusion, Lean formalization of
-Claims B/C, `4/9`, sharpness of `5/12`, originality/prior-art
-closure, external review, and the full all-even conjecture:
+Claims B/C and of the sharper `12h≥5q−12` bound, `4/9`, sharpness of
+`5/12`, originality/prior-art closure, external (human) review, and
+the full all-even conjecture:
 **UNRESOLVED**.
