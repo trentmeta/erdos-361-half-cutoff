@@ -16,6 +16,8 @@ collaboration or endorsement is implied.
 
 **Scope — exactly what is and is not in Lean:**
 
+All bounds below are conditional on safe `A`, `|A|≥q+2`, `q≥23` (`A=H` safe, `h=0`), except the separately labelled `q≥15` computer-assisted extension.
+
 - **Claim A** (`5h>2q−3`, `q≥23`): **PROVEN**
   ([`../proof/corrected-proof.md`](../proof/corrected-proof.md))
   and **FORMALLY VERIFIED** here. This is the only claim the Lean
@@ -25,27 +27,30 @@ collaboration or endorsement is implied.
   Freiman–Low–Pitman theorems
   ([`../proof/claim-b-supplement.md`](../proof/claim-b-supplement.md),
   summary [`../proof/dichotomy-5-12.md`](../proof/dichotomy-5-12.md)).
-  **Not** Lean-formalised.
-- **Claim C** (unconditional `12h≥5q−27`, `q≥23`,
+  **Not** Lean-formalized.
+- **Claim C** (unconditional in `e` `12h≥5q−27`, `q≥23`,
   `liminf h/|H|≥5/12`): **PROVEN** modulo Claim B (Lev/FLP)
   together with Claim A; the boundary step is analytic and needs
   no finite check
   ([`../proof/claim-c-direct.md`](../proof/claim-c-direct.md)).
-  **Not** Lean-formalised; "Lean-verified 5/12" is not justified.
+  **Not** Lean-formalized; "Lean-verified 5/12" is not justified.
+- **Sharper finite bound** (`12h≥5q−12`, `q≥23`): **PROVEN** modulo
+  Claim B (Lev/FLP) + Claim A ([`../proof/sharper-finite-bound.md`](../proof/sharper-finite-bound.md)). **Not** Lean-formalized.
 - **Full boundary exclusion** (`e∈{−2,−1,0}` impossible, all `w`,
   `q≥23`; stronger than Claim C, not needed for it):
   **COMPUTATIONALLY VERIFIED** (analytic reductions plus exact
   finite stages,
   [`../proof/boundary-exclusion.md`](../proof/boundary-exclusion.md)).
-  **Not** Lean-formalised, and not purely analytic
+  **Not** Lean-formalized, and not purely analytic
   (**UNRESOLVED** in purely analytic form).
 - The `q≥15` computer-assisted extension and finite-range
   computations are likewise **not** formalized here.
 
-Lean formalization of Claims B/C, `4/9`, sharpness of `5/12`,
-originality, external review, and the full conjecture remain
-**UNRESOLVED**. See [`../STATUS.md`](../STATUS.md) for the full
-label table.
+Lean formalization of Claims B/C and of the sharper `12h≥5q−12`
+bound, `4/9`, sharpness of `5/12`, originality, independent human
+review (an AI audit is not human review; see STATUS.md), and the full
+conjecture remain **UNRESOLVED**. See
+[`../STATUS.md`](../STATUS.md) for the full label table.
 
 Main theorem `omission_bound` in `Assembly.lean`: for
 `qOf m = (m+2)/3 = ceil(m/3) ≥ 23`, nodup `A ⊆ [1,m]`, `Safe m A`
