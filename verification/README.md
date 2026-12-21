@@ -29,7 +29,8 @@ novelty, priority, first, or strongest known result.
 - `../proof/corrected-proof.md` — self-contained analytic proof,
   `5h > 2q−3` for `q ≥ 23` (**PROVEN**), every repair explicit including
   equation-(2) edge `r=2, z=0`; `q ≥ 15` computer-assisted extension given
-  separately. Source SHA-256 before provenance header:
+  separately. Source SHA-256 of the audit original, before the provenance header
+  and the presentation repairs noted there:
   `823600bd5b2ff2f5ba7488b7f538b6fdafbb57967412b8555ee25f8c42131ba6`.
 - Final audit synthesis — verdict table at audit stage (`q≥23` **PROVEN**,
   `q≥15` and `5≤q≤14` **COMPUTATIONALLY VERIFIED**, `q=4` **REFUTED**;
@@ -91,7 +92,7 @@ novelty, priority, first, or strongest known result.
   port: main theorem `q≥23` **FORMALLY VERIFIED** end to end
   (`../lean/`, referee rerun exit 0, standard axioms only). Agent 14
   documented a presentation error in corrected proof §6 (`w=1,p=3,h=5,
-  x=6`) and formalized the repair; manuscript should adopt that split.
+  x=6`) and formalized the repair; the manuscript has adopted that split (§6).
 - Jump verifier (Agent 10) — J1 **PROVEN** after quantifier repair;
   two-matching recovery **REFUTED**; conditional recovery exact
   constants **PROVEN**; saturation closed via Lev/Freiman–Low–Pitman
@@ -116,7 +117,7 @@ novelty, priority, first, or strongest known result.
   violating boundary parameters need `h≥46/51/56`, analytic
   exclusion from `h≥43` in all `w` regimes, so Claim C
   `12h≥5q−27` is **PROVEN** modulo Claim B (Lev/FLP) + Claim A with
-  **no finite boundary checks**; not Lean-formalised (Lean = Claim A
+  **no finite boundary checks**; not Lean-formalized (Lean = Claim A
   only, [`../lean/README.md`](../lean/README.md)).
 - Full boundary exclusion (2026-12-19) — stronger statement,
   `e∈{−2,−1,0}`, `q≥23`, all `w`: analytic reductions proved in
@@ -140,7 +141,9 @@ novelty, priority, first, or strongest known result.
 
 ## Not yet verified / not ready
 
-- External mathematical review of Claims A/B/C: **UNRESOLVED**.
+- External mathematical review of Claims A/B/C: **UNRESOLVED** (a
+  read-only AI audit reproduced the Claim A Lean build and the finite
+  boundary checker runs; that is not peer review).
 - Lean formalization of Claims B/C / `q≥15` extension: **UNRESOLVED**
   (Lean covers Claim A only).
 - Davis §4: general credit only, not cited for saturation/eq. (4)/
@@ -149,7 +152,7 @@ novelty, priority, first, or strongest known result.
 - Purely analytic boundary exclusion; `4/9`; `5/12` sharpness: **UNRESOLVED**.
 - Prior-art gate closure: **UNRESOLVED** (narrowed 2026-12-19:
   Principia/ChanTinPing/Davis primaries read in stated scope;
-  Beyer/Henriksson artefacts pinned, primaries unread; DataCite
+  Beyer/Henriksson artifacts pinned, primaries unread; DataCite
   title queries, OEIS quoted-phrase searches, and exact-value
   searches run, no equivalent found; authenticated GitHub code
   search, direct Zenodo/GitLab API (403/blocked), OEIS

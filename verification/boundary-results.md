@@ -35,7 +35,7 @@ for pair in "69 9" "68 9" "67 9" "83 11" "82 11" "97 13" \
 done
 ```
 
-For these C++ checks, exit 0 means completed with zero survivors; exit 1 means survivors require investigation, exit 2 means invalid input, and exit 3 means the first filter reached its cap. Any externally imposed timeout leaves the case unresolved.
+For these C++ checks, exit 0 means completed with zero survivors; exit 1 means survivors require investigation, exit 2 means invalid input, and exit 3 means a filter reached its node cap (case UNRESOLVED, not an exclusion). Any externally imposed timeout leaves the case unresolved.
 
 Expected: every line reports `survivors=0` (filter also
 `capped=0`). Recorded node counts: filter total 28,842,144 nodes
@@ -66,4 +66,4 @@ across reruns (2026-12-19).
 Build instructions and expected output (exit 0, `#print axioms`
 listing only `propext, Classical.choice, Quot.sound`) are in
 [`../lean/README.md`](../lean/README.md). Claims B and C are not
-Lean-formalised.
+Lean-formalized.
