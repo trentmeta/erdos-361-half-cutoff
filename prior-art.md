@@ -4,9 +4,11 @@ Checks dated 2026-12-18, narrowed 2026-12-19. **Originality / priority / first /
 UNRESOLVED, not claimable.** No equivalent explicit finite omission bound
 `5h > 2q−3`, explicit `2/5` omission fraction for `H = [floor(2m/3), m]`
 (`|H| = q+1`, conditional on `|A| ≥ q+2`), or comparable explicit threshold
-or the `5/12` dichotomy/unconditional bound below, was found in the
+or the `5/12` dichotomy/unconditional-in-`e` bound (`12h≥5q−27`,
+sharpened to `12h≥5q−12`, still conditional on safe `A`, `|A|≥q+2`,
+`q≥23`) below, was found in the
 sources opened or searches run. Absence of evidence is not
-proof of absence: differently normalised statements, unindexed/private
+proof of absence: differently normalized statements, unindexed/private
 repositories, and non-English or paywalled literature could still contain an
 equivalent or stronger explicit statement. No "first", "strongest known",
 unqualified "new", or "improves the literature" claim is made.
@@ -80,9 +82,11 @@ arXiv:2612.28414.
 Finite quarter bound and asymptotic `9/26` bound (`liminf h/|H| ≥ 9/26`,
 asymptotic only) are this project's earlier self-published, unrefereed work.
 "Existing result" must not imply external validation. The explicit `2/5`
-bound improves the constant by `7/130` and adds explicitness within the same
-conditional class; it is not stronger than Davis's eventual formula if
-correct and is not a literature-priority claim.
+bound (later `5/12`, finite constant `12h≥5q−12`, modulo Lev/FLP)
+improves on this repository's own `9/26` constant (`2/5−9/26=7/130`) and
+adds explicitness within the same conditional class; it is not stronger
+than Davis's eventual formula if correct and is not a literature-priority
+claim.
 
 ## Existing vs. contribution
 
@@ -98,8 +102,9 @@ correct and is not a literature-priority claim.
 | Same bound `q ≥ 15`; `5 ≤ q ≤ 14` | **COMPUTATIONALLY VERIFIED** extensions |
 | `F(218) = 38` independent recomputation | **COMPUTATIONALLY VERIFIED** |
 | Lean main theorem `q≥23` | This project, **FORMALLY VERIFIED** |
-| `2/5`–`5/12` dichotomy (Claim B), `q≥23` | This project, **PROVEN** modulo Lev/FLP ([proof/claim-b-supplement.md](proof/claim-b-supplement.md)) |
-| Unconditional `12h≥5q−27`, `q≥23` (Claim C) | This project, **PROVEN** modulo Lev/FLP (Claim B) + Claim A; boundary step analytic, no finite check ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalised |
+| `2/5`–`5/12` dichotomy (Claim B), `q≥23`, safe `A`, `|A|≥q+2` | This project, **PROVEN** modulo Lev/FLP ([proof/claim-b-supplement.md](proof/claim-b-supplement.md)); not Lean-formalized |
+| Unconditional in `e` (still conditional on safe `A`, `|A|≥q+2`, `q≥23`; `A=H` safe, `h=0`) `12h≥5q−27` (Claim C) | This project, **PROVEN** modulo Lev/FLP (Claim B) + Claim A; boundary step analytic, no finite check ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalized |
+| Sharper finite bound `12h≥5q−12`, `q≥23`, safe `A`, `|A|≥q+2` | This project, **PROVEN** modulo Lev/FLP (Claim B) + Claim A; no finite search; not Lean-formalized; integer minimum higher than Claim A's at 61 of `q=23..123`, equal at 39, and lower at `q=24` (9 vs 10), so not an improvement where equal or lower ([proof/sharper-finite-bound.md](proof/sharper-finite-bound.md)) |
 | Full boundary exclusion `e∈{−2,−1,0}`, `q≥23` | This project, **COMPUTATIONALLY VERIFIED** (computer-assisted; stronger than Claim C, not needed for it) |
 | Originality | **UNRESOLVED** (gate narrowed 2026-12-19: Principia/ChanTinPing/Davis primaries read, DataCite title queries and OEIS quoted-phrase searches run, exact-value searches run, no equivalent found; Beyer de Ryke full text, Henriksson primary, authenticated GitHub code search, direct Zenodo/GitLab API, OEIS values/clones still unchecked — see blockers) |
 
@@ -110,7 +115,7 @@ was not found elsewhere in the sources checked. Method originality remains
 
 ## Remaining prior-art blockers
 
-1. Beyer de Ryke’s [actual draft](https://drive.google.com/file/d/1ltZiJN3Z4CFcrjWuLHKrxjBtLqAvq4pA/view) was inaccessible in the audit. The GitHub file named `basile7_1.pdf` is a Principia-authored response, not Beyer’s primary text. The [Henriksson v1.1 primary, 8 Dec 2026](https://github.com/adkn-ox/erdos-number-theory-preprints/blob/219df9cc8dd0cfd1461c825643b48ac1f3aa37dc/erdos-361/Erdos-361-forbidden-subset-sums.pdf) was read in the audit: Theorem 1 and §8 give an exact recurrence, while §§2 and 7 address asymptotics. No equivalent structural omission bound was found in those claims. The Principia and ChanTinPing checks remain limited to their stated scope.
+1. Beyer de Ryke’s [actual draft](https://drive.google.com/file/d/1ltZiJN3Z4CFcrjWuLHKrxjBtLqAvq4pA/view) was inaccessible in the audit. The GitHub file named `basile7_1.pdf` is a Principia-authored response, not Beyer’s primary text. The Henriksson v1.1 artifact (8 Dec 2026) is pinned but its primary text remains unchecked in this audit; no claim about its contents is made here. The Principia and ChanTinPing checks remain limited to their stated scope.
 2. Davis supplements not exhaustively opened beyond stated scope;
    Davis §4 credited generally only.
 3. Authenticated GitHub code search: not done. Direct Zenodo
@@ -124,17 +129,23 @@ was not found elsewhere in the sources checked. Method originality remains
    relevant sequence located). OEIS values/clones and full
    Zenodo/GitLab coverage remain unchecked; metadata/search
    negatives are not proof of absence. Exact-value searches for
-   `5h>2q−3`, `12h≥5q−27`, `12h≥5q−9`, `F(218)=38` and normalised
+   `5h>2q−3`, `12h≥5q−27`, `12h≥5q−9`, `F(218)=38` and normalized
    variants (2026-12-19) found no equivalent outside this
    project; search-engine negatives only.
-4. Non-English / paywalled literature and differently normalised
+4. Non-English / paywalled literature and differently normalized
    explicit bounds: unchecked.
-5. A read-only AI audit of Claims A/B/C was completed at `bbae266`. Independent human review of these claims remains unresolved.
-   Repeat the prior-art search before any announcement.
+5. A read-only AI audit at `bbae266` reproduced the Claim A Lean build and
+   finite boundary checker runs then present; that is not independent human
+   review, which remains **UNRESOLVED**, and it does not cover later changes
+   (including the sharper bound) unless re-run. Repeat the prior-art search
+   (including for `12h≥5q−12`) before any announcement.
 
-Until these close, the ceiling wording is: an explicit-threshold structural
-bound, prior work cited as above, **no claim of novelty, priority, or
-strongest known result**.
+Until these close, the ceiling wording is: explicit-threshold
+structural bounds (`5h>2q−3` PROVEN + Lean; `12h≥5q−27`, sharpened to
+`12h≥5q−12`, PROVEN modulo Lev/FLP, not Lean; full boundary exclusion
+COMPUTATIONALLY VERIFIED), conditional on safe `A`, `|A|≥q+2`, prior work
+cited as above, originality **UNRESOLVED**, **no claim of novelty,
+priority, or strongest known result**.
 
 ## AI assistance
 

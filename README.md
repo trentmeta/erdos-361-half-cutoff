@@ -1,14 +1,17 @@
 # Erdős #361: the even half-cutoff question
 
 > **Status:** explicit finite omission bound **PROVEN** for `q ≥ 23`
-> (corrected proof, not peer-reviewed) and **FORMALLY VERIFIED** in Lean
-> (Claim A only). Unconditional `12h ≥ 5q−27` (limiting fraction at least `5/12`) **PROVEN**
+> (corrected proof; nothing in this repository is peer-reviewed) and
+> **FORMALLY VERIFIED** in Lean (Claim A only). Unconditional in `e`
+> (still conditional on safe `A`, `|A|≥q+2`; `A=H` safe, `h=0`)
+> `12h ≥ 5q−27`, `q≥23` (limiting fraction at least `5/12`), **PROVEN**
 > modulo cited Lev/Freiman–Low–Pitman (Claim B) together with Claim A;
 > the boundary step is analytic and needs no finite check
 > ([proof/claim-c-direct.md](proof/claim-c-direct.md)). Claims B/C are
 > not Lean-formalized. The [sharper finite bound](proof/sharper-finite-bound.md)
-> gives `12h ≥ 5q−12` at the same cutoff, with the same cited dependence
-> and no finite search. It is not Lean-formalized.
+> strengthens `12h ≥ 5q−27` to `12h ≥ 5q−12`, `q≥23`, likewise **PROVEN**
+> modulo Lev/FLP + Claim A, with no finite search; it is not
+> Lean-formalized and does not change the limiting fraction `5/12`.
 > Full boundary exclusion is separately
 > **COMPUTATIONALLY VERIFIED** and not needed for the bound.
 > Originality **UNRESOLVED** — no claim
@@ -52,8 +55,9 @@ every repair (including the equation-(2) endpoint edge `r=2, z=0`, the
 | Same bound, `q = 4` | **REFUTED** (explicit counterexamples, `m=11,12`) |
 | Main theorem in Lean, `q ≥ 23` (`lean/Assembly.lean`, `omission_bound`) | **FORMALLY VERIFIED** (Lean core, standard axioms only) |
 | Originality / priority / strongest | **UNRESOLVED** — not claimed |
-| Dichotomy (Claim B): `e=5h−2q≤0` or `12h ≥ 5q−27`, `q ≥ 23` | **PROVEN** modulo Lev/FLP ([proof/claim-b-supplement.md](proof/claim-b-supplement.md); [summary](proof/dichotomy-5-12.md)) |
-| Unconditional `12h ≥ 5q−27`, `q ≥ 23` (`liminf h/|H| ≥ 5/12`) (Claim C) | **PROVEN** modulo Lev/FLP (Claim B) + Claim A; boundary step analytic, no finite check ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalised |
+| Dichotomy (Claim B): `e=5h−2q≤0` or `12h ≥ 5q−27`, `q ≥ 23`, safe `A`, `|A| ≥ q+2` | **PROVEN** modulo Lev/FLP ([proof/claim-b-supplement.md](proof/claim-b-supplement.md); [summary](proof/dichotomy-5-12.md)) |
+| Unconditional in `e` (still conditional on safe `A`, `|A|≥q+2`, `q≥23`; `A=H` safe, `h=0`) `12h ≥ 5q−27` (`liminf h/|H| ≥ 5/12`) (Claim C) | **PROVEN** modulo Lev/FLP (Claim B) + Claim A; boundary step analytic, no finite check ([proof/claim-c-direct.md](proof/claim-c-direct.md)); not Lean-formalized |
+| Sharper finite bound `12h ≥ 5q−12`, `q ≥ 23` | **PROVEN** modulo Lev/FLP (`w≥2,e>0` branch) + existing lemmas ([proof/sharper-finite-bound.md](proof/sharper-finite-bound.md)); not Lean-formalized, no finite search, conditional on safe `A`, `|A|≥q+2` (`A=H` safe, `h=0`); integer minimum higher than Claim A's at 61 of `q=23..123`, equal at 39, and lower at `q=24` (9 vs 10), so not an improvement where equal or lower |
 | Full boundary exclusion `e∈{−2,−1,0}`, all `w`, `q ≥ 23` (stronger; not needed for Claim C) | **COMPUTATIONALLY VERIFIED** (analytic reduction + exact finite filter; [proof/boundary-exclusion.md](proof/boundary-exclusion.md), [expected outputs](verification/boundary-results.md)) |
 | `4/9`; purely analytic full exclusion; Lean Claims B/C; sharpness | **UNRESOLVED** |
 | Full all-even conjecture | **UNRESOLVED** |
@@ -61,9 +65,12 @@ every repair (including the equation-(2) endpoint edge `r=2, z=0`, the
 Earlier results in this repository remain, with their own labels: the finite
 quarter bound (`QUARTER.md`) and the asymptotic `9/26` bound
 (`stability/STABILITY.md`, `liminf h/|H| ≥ 9/26`, asymptotic only,
-unrefereed). The explicit `2/5` bound is stronger in constant and explicitness
-within the same conditional class (`2/5 − 9/26 = 7/130`); that comparison is
-against this repository's own prior bound, not a literature-priority claim.
+unrefereed). The explicit `2/5` bound, and the later
+`5/12` bound (`12h≥5q−27`, sharpened to `12h≥5q−12`, `q≥23`, modulo
+Lev/FLP), are stronger in constant and explicitness within the same
+conditional class than this repository's own `9/26` (`2/5 − 9/26 = 7/130`;
+`5/12 − 9/26 = 11/156`); that comparison is against this repository's own
+prior bound, not a literature-priority claim.
 
 ## Prior work and attribution
 
@@ -74,7 +81,9 @@ researchers cited.
 
 - **Cinna Davis** — eventual exact formula for this boundary case and
   restricted-sum arguments (including the Section 4 restricted-sum argument,
-  credited generally; step-level correspondence is still being verified).
+  credited generally only; step-level correspondence is UNRESOLVED and
+  Davis §4 is not cited for the saturation step, equation (4)/Lemma T4,
+  the jump window, `ν≥0`, or the boundary step).
   Davis's eventual result is stronger asymptotically/eventually if correct,
   with no explicit threshold claimed; the present project concerns explicit
   finite structure.
@@ -124,4 +133,4 @@ UNRESOLVED / REFUTED**), and computational evidence is distinguished from
 proof. This note has not been peer-reviewed.
 
 Project direction: Trent ([@trentmeta](https://github.com/trentmeta)).
-Suggested citation: cite the commit or revision you checked.
+License: see [LICENSE](LICENSE). Suggested citation: cite the commit or revision you checked.
